@@ -3,6 +3,8 @@
 A multi-stage, exam-grade Active Directory / Windows red team lab built on VirtualBox (Kali + Windows Server 2025 + Windows 11).
 
 > **Not:** VM diskleri/snapshot'lar bu repoda yoktur (boyut nedeniyle). Repo; kurulum script'leri, yapılandırma kayıtları, senaryo, metodoloji, çözüm anahtarı ve cheat sheet'i içerir. VM'ler kendi host'unda kalır.
+>
+> **Bağımsız / resmi olmayan çalışma:** Bu repo, CRTeamer sertifikasına hazırlık için oluşturulmuş bağımsız bir eğitim labıdır. CRTeamer veya ilgili sertifika kurumuyla bağlantılı ya da onun tarafından onaylanmış değildir. "CRTeamer" adı yalnızca hazırlık amacını belirtmek için kullanılmıştır; resmi sınav soruları, kurs materyalleri, logo veya marka görselleri içermez. Üçüncü taraf araçlar, markalar ve işletim sistemi imajları için [`NOTICE.md`](NOTICE.md) dosyasına bakın.
 
 ---
 
