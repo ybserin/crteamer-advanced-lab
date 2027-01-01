@@ -57,8 +57,10 @@ Sınavda AI kullanılmıyor. Bu yüzden:
 2. Çözümlere (`05-...`) ancak kendi başına takıldıktan sonra bak.
 3. Her koşudan sonra `07-metodoloji.md`'yi ve cheat sheet'i güncelle.
 
-## 5. Repo Notu
+## 5. VM İmajları, Yeniden Üretim ve Spoiler Notu
 
-- Tüm kimlik bilgileri yalnızca bu izole eğitim lab'ı içindir.
-- VM diskleri, OVA'lar ve snapshot'lar repoya dahil edilmez.
-- Kurulum script'leri uygulanmış son durumu belgelemek için arşiv olarak tutulur; yeni bir ortamda sıfırdan kurulum için referans olarak kullanılabilir.
+- Bu repo **public portfolio** amaçlıdır: senaryo, metodoloji, kurulum script'leri, çözüm walkthrough'u ve offline cheat sheet'i içerir.
+- **VM diskleri ve snapshot'lar repoda yoktur:** Kali ~31 GB, WinServer25 ~27+ GB, Win11 ~34 GB boyutlarındadır; GitHub dosya/repolimitleri ve pratiklik nedeniyle uygun değildir. Tam çalışan labı indirmek isteyenler için VM'lerin OVA/VDI yedeği harici bir bulut/drive'da paylaşılmalıdır (GitHub Releases tek dosya 2 GB sınırına takılır).
+- `advanced-setup/` script'leri, Windows Server 2025 Eval + Windows 11 Pro + Kali kurulu VM'ler üzerine uygulanan **post-install yapılandırma** adımlarıdır; sıfırdan tam otomatik kurulum için Packer/autounattend gibi ek bir build katmanı gerekir.
+- **Spoiler:** `05-cozum-anahtari-ve-walkthrough.md` tüm çözümleri ve flag değerlerini içerir. Labı kendin çözmek istiyorsan önce sadece `06-senaryo-kitapcigi.md`, `07-metodoloji.md` ve `CRTeamer_LabMethodology_YBSERIN.html` dosyalarını kullan; çözüme ancak takıldığında bak.
+- Tüm kimlik bilgileri yalnızca bu izole eğitim lab'ı içindir; gerçek sistemlerde kullanılmaz.
