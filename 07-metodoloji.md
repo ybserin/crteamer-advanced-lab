@@ -1,51 +1,43 @@
-# CRTeamer Lab — Çalışma Metodolojisi (v1)
+# Çalışma metodolojisi
 
-> `06-senaryo-kitapcigi.md` ile birlikte kullanılır. Amaç, sınavda AI olmadan uygulayacağın **tekrarlanabilir, kanıta dayalı** bir çalışma düzenini oturtmak. Bu doküman yaşayan bir dokümandır; her kuru koşudan sonra güncellenir.
+Bu dosya `06-senaryo-kitapcigi.md` ile birlikte kullanılıyor. Amaç sınavda AI olmadan uygulanacak düzenli bir çalışma alışkanlığı oturtmak. Her provadan sonra burasını güncelle.
 
----
+## Temel kurallar
 
-## 1. Temel İlkeler
+1. Önce etrafa bak, sonra bir şey değiştir. Bir yetkiyi kullanmadan önce hedef hakkında yeterli bilgi topla.
+2. Aynı anda tek değişkeni test et. Çalışmazsa hipotezi değiştir.
+3. Her bulguyu komut, çıktı, dosya yolu veya ekran görüntüsü ve etki ile kaydet.
+4. Gereğinden fazla değişiklik yapma. Test hesabı veya snapshot kullan.
+5. Büyük bir değişiklikten önce neyi değiştirdiğini not et.
+6. Sınav pratiğinde AI kullanma. Notların ve cheat sheet yeterli olmalı.
 
-1. **Önce görünürlük, sonra aksiyon:** Bir yetkiyi kullanmadan önce hedef hakkında yeterli veri topla.
-2. **Küçük hipotezler, hızlı doğrulama:** Tek bir değişkeni test et; çalışmazsa hipotezi değiştir.
-3. **Kanıt zorunlu:** Her bulgu; komut + çıktı + dosya yolu/ekran görüntüsü + etki ile kaydedilir.
-4. **En az yetki:** Sadece gereken kadar değişiklik yap; test hesapları/lab snapshot'ı kullan.
-5. **Geri alınabilirlik:** Her büyük değişiklik öncesi neyi değiştirdiğini not et; snapshot'ı bilinçli kullan.
-6. **AI yok:** Sınav pratiğinde yapay zekâ yok; notların ve bu cheat sheet yeterli olmalı.
+## Çalışma döngüsü
 
----
-
-## 2. Döngü: Observe → Hypothesize → Test → Record
-
-```
+```text
 OBSERVE  : whoami, enum, servisler, ACL'ler, portlar, loglar
 HYPOTHESIS: "X yetkisi Y nesnesi üzerinde; Z yolunu deneyebilirim."
-TEST     : Tek komut / tek payload / kontrollü deneme
-RECORD   : Komut, çıktı, başarı/başarısızlık, sonraki adım
+TEST     : Tek komut, tek payload, kontrollü deneme
+RECORD   : Komut, çıktı, sonuç, sonraki adım
 ```
 
-Her döngü 5-15 dk sürmeli. Aynı komutu 3 kez farklı sonuç beklemeden çalıştırma.
+Her döngü 5-15 dakika sürmeli. Aynı komutu üç kez farklı sonuç beklemeden çalıştırma.
 
----
+## 5 saatlik sınav için zaman
 
-## 3. 5 Saatlik Sınav İçin Zaman Yönetimi
-
-| Aşama | Süre | Çıkış kriteri |
+| Aşama | Süre | Bitirme kriteri |
 |---|---:|---|
-| Hazırlık & foothold | 30 dk | `test.user` erişimi, ağ/domain haritası, F1 |
-| Local privesc | 45 dk | F2 + en az bir alternatif yol notu |
-| Credential & AD enum | 45 dk | SPN/AS-REP/ACL/ADCS adayları listesi |
-| Attack path | 60 dk | Bir domain escalation yolu doğrulandı |
-| Domain & pivot | 45 dk | F3 + F4 |
-| Rapor & temizlik | 30 dk | Kanıtlar düzenli, rapor tamam |
+| Hazırlık ve foothold | 30 dk | `test.user` erişimi, ağ ve domain haritası, F1 |
+| Yerel privesc | 45 dk | F2 ve en az bir alternatif yol notu |
+| Credential ve AD enum | 45 dk | SPN, AS-REP, ACL ve ADCS adayları listesi |
+| Saldırı yolu | 60 dk | Bir domain escalation yolu doğrulandı |
+| Domain ve pivot | 45 dk | F3 ve F4 |
+| Rapor ve temizlik | 30 dk | Kanıtlar düzenli, rapor tamam |
 
-Toplam 255 dk; kalan 45 dk tampon. Takıldığın aşamada 15 dk kuralını uygula: 15 dk içinde ilerleme yoksa not al, başka yola geç, sonra geri dön.
+Toplam 255 dakika, 45 dakika tampon kalıyor. Bir aşamada 15 dakika ilerleyemiyorsan not al, başka yola geç, sonra geri dön.
 
----
+## Kanıt ve not düzeni
 
-## 4. Kanıt ve Not Standardı
-
-```
+```text
 evidence/
   20270101_01_win11_whoami_all.txt
   20270101_02_win11_privesc_attempts.md
@@ -54,111 +46,107 @@ evidence/
   20270101_05_dcsync_proof.txt
   20270101_06_pivot_chisel.png
 notes/
-  timeline.md          # saat + ne yaptım + sonuç
-  failed_paths.md      # denedim, olmadı, nedeni
-  findings.md          # bulgu + etki + öneri
+  timeline.md
+  failed_paths.md
+  findings.md
 ```
 
 Not şablonu:
-```
+
+```text
 [Tarih/Saat] Hedef: ...
 Amaç: ... elde etmek
 Komut: ...
-Çıktı (özet): ...
+Çıktı özeti: ...
 Sonuç: başarılı / başarısız
 Kanıt: evidence/...
 Sonraki adım: ...
 ```
 
----
+`timeline.md` saat ve sonuçları tutar. `failed_paths.md` denediğin ve olmayan yolları nedenleriyle yazar. `findings.md` bulgu, etki ve öneriyi toplar.
 
-## 5. Her Aşamada Sorulacak Sorular
+## Aşamalara göre sorular
 
 ### Foothold
-- Hangi kullanıcı/gruplar/yetkiler var? (`whoami /all`, `whoami /priv`)
-- Hangi savunmalar açık? (SRP/AppLocker, Defender, LSA Protection, logging)
-- Hangi servisler/görevler/klasörler yazılabilir veya zayıf?
-- Hangi ağlar ve DNS kayıtları görünüyor? (`ipconfig`, `route print`, `nslookup`)
 
-### Credential / AD
-- Hangi kimlik bilgileri elde edilebilir? (SAM, LSASS, cache, DPAPI, tarayıcı, dosyalar)
+- Hangi kullanıcı, grup ve yetkiler var? `whoami /all` ve `whoami /priv`.
+- Hangi savunmalar açık? SRP, AppLocker, Defender, LSA Protection, logging.
+- Hangi servis, görev veya klasör yazılabilir ya da zayıf?
+- Hangi ağlar ve DNS kayıtları görünüyor? `ipconfig`, `route print`, `nslookup`.
+
+### Credential ve AD
+
+- Hangi kimlik bilgileri alınabilir? SAM, LSASS, cache, DPAPI, tarayıcı, dosyalar.
 - SPN var mı? Preauth kapalı hesap var mı?
-- Kimin kim üzerinde hangi ACL'si var? (BloodHound/PowerView/deneme)
-- Hangi nesnelerin parolası sıfırlanabilir / `WriteDACL` / `GenericWrite`?
-- ADCS şablonları ve CA hakları neler?
-- Delegation türleri (unconstrained/constrained/RBCD) var mı?
+- Kimin kim üzerinde hangi ACL'si var? BloodHound, PowerView veya elle deneme.
+- Hangi nesnenin parolası sıfırlanabilir? Nerede `WriteDACL` veya `GenericWrite` var?
+- ADCS şablonları ve CA hakları ne durumda?
+- Unconstrained, constrained veya RBCD delegation var mı?
 
-### Lateral / Pivot
-- Hangi portlar açık, hangileri firewall/segment ile kapalı?
-- Bulunan hash/ticket nerede kullanılabilir? (WinRM, SMB, WMI, RDP)
-- Bir host üzerinden diğer ağa geçiş var mı? (dual-homed, route)
-- SOCKS/port-forward ile iç erişim test edildi mi?
+### Lateral ve pivot
 
----
+- Hangi portlar açık, hangileri firewall veya segment yüzünden kapalı?
+- Bulunan hash veya ticket nerede işe yarar? WinRM, SMB, WMI, RDP.
+- Bir host üzerinden diğer ağa geçiş var mı? İkinci NIC veya route.
+- SOCKS ya da port forward ile iç erişim denendi mi?
 
-## 6. Karar Ağacı (Kısa)
+## Kısa karar ağacı
 
-```
+```text
 Foothold var
-├─ Local yazılabilir servis/görev? → Privesc → SYSTEM → F2 → credential dump
-├─ SPN / preauth yok? → Kerberoast/AS-REP → crack → kimlik
-├─ ACL / delegation? → hedef nesne → escalation
-├─ ADCS hatası? → ESC1/ESC8 → sertifika → TGT/DA
-└─ Segment var? → Win11 pivot → Chisel SOCKS → internal F4
+├─ Yerel yazılabilir servis veya görev? -> Privesc -> SYSTEM -> F2 -> credential dump
+├─ SPN veya preauth yok? -> Kerberoast / AS-REP -> crack -> kimlik
+├─ ACL veya delegation? -> hedef nesne -> escalation
+├─ ADCS hatası? -> ESC1 / ESC8 -> sertifika -> TGT veya DA
+└─ Segment mi var? -> Win11 pivot -> Chisel SOCKS -> iç segment F4
 
-Domain yetkisi?
-├─ DCSync → Administrator/krbtgt → Golden/PtH → F3
-├─ AdminSDHolder / SID history / GPO / DCShadow → persistence
-└─ Rapor + temizlik
+Domain yetkisi var
+├─ DCSync -> Administrator / krbtgt -> Golden veya PtH -> F3
+├─ AdminSDHolder, SID history, GPO, DCShadow -> persistence
+└─ Rapor ve temizlik
 ```
 
----
+## Yapılacaklar ve yapılmayacaklar
 
-## 7. Sınavda Yapılacaklar / Yapılmayacaklar
+Yap:
 
-**Yap:**
-- Küçük doğrulamalarla ilerle, çıktıları not et.
-- Her aşamada flag/kanıt kontrolü yap.
-- Alternatif yolları not et; sınavda tek yol tıkanırsa B planı olsun.
-- Süre bitmeden 30 dk rapor için ayır.
+- Küçük doğrulamalarla ilerle ve çıktıları not et.
+- Her aşamada flag ve kanıt kontrolü yap.
+- Alternatif yolları not et. Tek yol tıkanırsa B planın olsun.
+- Süre bitmeden 30 dakika rapor için ayır.
 
-**Yapma:**
-- Aynı komutu saatlerce tekrar etme, farklı hipotez üret.
-- Gereksiz yıkıcı işlem yapma, lab snapshot'ının dışına çıkma.
-- Çözüm dosyasına erken bakma (öğrenme kalitesi düşer).
-- Kanıtsız "çalıştı" deme; ekran çıktısı kaydet.
+Yapma:
 
----
+- Aynı komutu saatlerce tekrar etme.
+- Gereksiz yıkıcı işlem yapma.
+- Çözüm dosyasına erken bakma.
+- Kanıtsız "çalıştı" deme.
 
-## 8. Kuru Koşu Sonrası Değerlendirme
+## Prova sonrası değerlendirme
 
-Her koşudan sonra yaz:
+Her koşudan sonra şunları yaz:
+
 1. Hangi adımlar akıcı gitti?
-2. Hangi adımda 15 dk'dan fazla takıldım? Neden?
-3. Hangi komutu yanlış/kontrolsüz kullandım? (zaman kaybı)
-4. Cheat sheet'te eksik/yanlış ne vardı? Güncelle.
-5. Bir sonraki koşuda ilk 3 hedefim ne?
+2. Nerede 15 dakikadan fazla takıldın? Neden?
+3. Hangi komutu yanlış veya kontrolsüz kullandın?
+4. Cheat sheet'te eksik ya da yanlış ne vardı?
+5. Bir sonraki koşuda ilk üç hedefin ne?
 
----
+## Araç haritası
 
-## 9. Araç Haritası (özet)
-
-| Amaç | Araçlar | Lab içi konum |
+| Amaç | Araçlar | Lab içindeki yer |
 |---|---|---|
-| SMB/LDAP/WinRM enum | `nxc`, `impacket`, `bloodhound-python` | Kali |
-| Kerberos | `impacket-GetNPUsers`, `impacket-GetUserSPNs`, `impacket-getST`, `Rubeus` | Kali (`/opt/crteamer/tools/windows`) |
+| SMB, LDAP, WinRM enum | `nxc`, `impacket`, `bloodhound-python` | Kali |
+| Kerberos | `impacket-GetNPUsers`, `impacket-GetUserSPNs`, `impacket-getST`, `Rubeus` | Kali ve `/opt/crteamer/tools/windows` |
 | ADCS | `certipy-ad`, `Certify.exe` | Kali |
 | Privesc | `PowerView.ps1`, `Seatbelt.exe`, `SharpUp.exe` | `http://files.lab.local/tools/` |
-| Credential | `mimikatz.exe`, `secretsdump` | Kali / tools |
-| Pivot | `chisel` | Kali / tools |
-| C2 | Sliver (`sliver`, `sliver-server`, tmux `sliver-console`) | Kali |
-| Payload | `msfvenom`, `Donut`, `helper.c`, `svc_imp.c` | Kali / `advanced-setup/payloads` |
+| Credential | `mimikatz.exe`, `secretsdump` | Kali ve tools |
+| Pivot | `chisel` | Kali ve tools |
+| C2 | Sliver, `sliver-server`, tmux `sliver-console` | Kali |
+| Payload | `msfvenom`, Donut, `helper.c`, `svc_imp.c` | Kali ve `advanced-setup/payloads` |
 
----
+## Notların bakımı
 
-## 10. Notların Bakımı
+Bu dosya metodoloji, `06-senaryo-kitapcigi.md` senaryo, `05-cozum-anahtari-ve-walkthrough.md` çözümler için. Yeni bir teknik veya komut doğruladıysan cheat sheet'e ekle.
 
-- Bu dosya `07-metodoloji.md`, senaryo `06-senaryo-kitapcigi.md`, çözümler `05-cozum-anahtari-ve-walkthrough.md`.
-- Yeni bir teknik/komut doğrulandıysa cheat sheet'e (`CRTeamer_LabMethodology_YBSERIN.html`) ekle.
-- Sınav günü yanında sadece: senaryo özeti + cheat sheet (offline HTML) + boş not şablonu olsun.
-- Snapshot'ları ve VM'leri GitHub'a koymuyoruz; sadece bu dokümanlar, script'ler ve cheat sheet repo'da olacak.
+Sınav günü yanında sadece senaryo özeti, offline HTML cheat sheet ve boş not şablonu olsun. Snapshot ve VM'ler GitHub'da yok; burada sadece dokümanlar, scriptler ve cheat sheet var.

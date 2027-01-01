@@ -1,23 +1,29 @@
-# NOTICE — Üçüncü Taraf Bildirimleri ve Kapsam
+# NOTICE
 
-## Bu depodaki özgün içerik
+Bu dosya repodaki içeriğin kimlere ait olduğunu ve hangi lisanslara tabi olduğunu anlatıyor.
 
-Bu repodaki senaryo (`06-senaryo-kitapcigi.md`), metodoloji (`07-metodoloji.md`), çözüm anahtarı/walkthrough (`05-cozum-anahtari-ve-walkthrough.md`), HTML cheat sheet, kurulum/build script'leri, lab yapılandırması ve flag değerleri bu lab için özgün olarak üretilmiştir. Bu özgün içerik kök dizindeki MIT lisansı (`LICENSE`, Copyright (c) 2027 ybserin) ile sunulur.
+## Repodaki özgün içerik
 
-## Resmi olmayan çalışma ve markalar
+Senaryo, metodoloji, çözüm anahtarı, HTML cheat sheet, kurulum ve build scriptleri, flag değerleri ve lab yapılandırması bu lab için ayrı ayrı yazıldı. Bu içerik kök dizindeki MIT lisansıyla sunuluyor. Telif satırı `LICENSE` dosyasında: Copyright 2027 ybserin.
 
-- Bu depo bağımsız bir eğitim labıdır; **CRTeamer** veya ilgili sertifika kurumuyla bağlantılı, onun tarafından desteklenen ya da onaylanan resmi bir kaynak değildir.
-- "CRTeamer" adı yalnızca labın hangi sertifikaya hazırlık amacı taşıdığını açıklamak için kullanılmıştır. Depoda CRTeamer logosu, resmi sınav sorusu, cevap anahtarı, kurs slaytı veya resmi doküman kopyası bulunmaz.
-- Microsoft, Windows, Windows Server, Active Directory, Kali Linux, VirtualBox, Sliver ve diğer ürün/araç adları kendi sahiplerinin ticari markalarıdır; burada yalnızca tanımlayıcı biçimde kullanılmıştır.
+## CRTeamer adı
 
-## İşletim sistemleri ve üçüncü taraf araçlar
+Bu repo bağımsız bir eğitim labı. CRTeamer veya ilgili sertifika kurumuyla bağlantılı değil, onlar tarafından onaylanmadı. "CRTeamer" adı sadece labın hangi sertifikaya hazırlık için olduğunu söylemek amacıyla geçiyor.
 
-- Windows Server 2025 Evaluation ve Windows 11 ISO'ları bu repoda bulunmaz. `build/` script'leri kullanıcının resmi kaynaklardan kendi indirdiği ISO dosyalarını kullanır. ISO'lar ve kurulu Windows VM'leri, Microsoft'un ilgili değerlendirme/lisans koşullarına tabidir.
-- Kali Linux resmi VirtualBox imajı bu repoda bulunmaz; `-KaliVdi` seçeneği kullanıcının kendi makinesindeki imajı yerel olarak klonlar. Kali markası ve imajdaki paketlerin lisansları kendi kaynaklarında düzenlenir.
-- Rubeus, SharpHound, Seatbelt, Certify, PowerView, mimikatz, chisel, PrintSpoofer, SharpUp, Sliver ve benzeri araçlar bu depoda binary olarak dağıtılmaz; kurulum script'leri bunları ilgili projelerin resmi indirme adreslerinden alır. Her aracın lisansı kendi projesine aittir.
-- `build/provision/srp-gpo.zip`, bu lab ortamında `Backup-GPO` ile dışa aktarılmış kendi `SRP-Workstations` GPO yedeğidir; üçüncü taraf verisi veya resmi sınav içeriği barındırmaz.
-- `advanced-setup/initial-access/` altındaki HTA/LNK dosyaları lab içi benign marker'lardır ve bu lab için üretilmiştir.
+Repoda CRTeamer logosu, resmi sınav sorusu, cevap anahtarı, kurs slaytı veya resmi doküman kopyası yok. Microsoft, Windows, Windows Server, Active Directory, Kali Linux, VirtualBox, Sliver ve diğer ürün adları kendi sahiplerinin markası. Burada sadece hangi üründen bahsedildiğini anlatmak için kullanılıyorlar.
 
-## MIT lisansının kapsamı
+## İşletim sistemleri ve araçlar
 
-Kök dizindeki MIT lisansı yalnızca bu depodaki özgün doküman ve script'leri kapsar. Üçüncü taraf ticari markalar, işletim sistemi imajları, ISO'lar, araç binary'leri veya harici servisler MIT lisansı kapsamında değildir; bunlar kendi sahiplerinin lisans ve kullanım koşullarına tabidir.
+Windows Server 2025 Evaluation ve Windows 11 ISO'ları repoda yok. `build/` scriptleri kullanıcının kendi indirdiği ISO'ları kullanıyor. ISO'lar ve kurulu Windows VM'leri Microsoft'un değerlendirme ve lisans şartlarına tabi.
+
+Kali Linux'un resmi VirtualBox imajı da repoda yok. `-KaliVdi` seçeneği kullanıcının kendi makinesindeki imajı klonluyor. Kali markası ve imajdaki paketlerin lisansları kendi kaynaklarında düzenleniyor.
+
+Rubeus, SharpHound, Seatbelt, Certify, PowerView, mimikatz, chisel, PrintSpoofer, SharpUp, Sliver gibi araçlar repoda binary olarak durmuyor. Kurulum scriptleri bunları ilgili projelerin resmi indirme adreslerinden çekiyor. Her aracın lisansı kendi projesine ait.
+
+`build/provision/srp-gpo.zip` bu labda `Backup-GPO` ile aldığım `SRP-Workstations` yedeği. İçinde üçüncü taraf verisi veya sınav içeriği yok.
+
+`advanced-setup/initial-access/` altındaki HTA ve LNK dosyaları sadece lab içinde kullanılan zararsız marker dosyaları.
+
+## MIT lisansı neyi kapsıyor
+
+MIT lisansı bu repodaki özgün doküman ve scriptler için geçerli. Üçüncü taraf markalar, işletim sistemi imajları, ISO'lar, araç binary'leri ve harici servisler bu lisansın dışında. Onlar kendi sahiplerinin şartlarına tabi.

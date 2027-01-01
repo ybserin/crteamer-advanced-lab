@@ -1,130 +1,107 @@
-# CRTeamer Advanced Lab — Senaryo Kitapçığı
+# Senaryo kitapçığı
 
-> **Doküman:** `06-senaryo-kitapcigi.md`
-> **Sürüm:** 1.0 — 1 Ocak 2027
-> **Amaç:** 5 saatlik, flag tabanlı sınav provası. Çözümler bu dosyada **yoktur**; çözüm anahtarı `05-cozum-anahtari-ve-walkthrough.md` dosyasındadır.
-> **Kural:** Sınav pratiği sırasında yapay zekâ/çözüm dosyası kullanma. Takıldığında önce 45 dakika kendin uğraş; sonra ilgili bölüme bak.
+Bu kitapçık 5 saatlik bir sınav provası için. Çözümler burada yok, çözüm anahtarı `05-cozum-anahtari-ve-walkthrough.md` dosyasında.
 
----
+Kendi provanı yaparken AI kullanma. Takıldığında en az 45 dakika kendin uğraş, sonra çözüm dosyasına bak.
 
-## 1. Hikâye / Senaryo
+## Hikâye
 
-**Şirket:** LAB Corp
-**Domain:** `lab.local`
-**Olay:** LAB Corp IT ekibi, yeni çalışan onboarding sürecini dijitalleştirdi. Bir kullanıcı hesabı (`LAB\test.user`) sosyal mühendislikle ele geçirildi ve saldırgan Win11 istemcisinde düşük yetkili bir oturum elde etti. Şirket, Windows 11 istemcilerinde SRP (Software Restriction Policies), Defender ve LSA Protection uyguladı; kritik yönetim panellerini ayrı bir iç segmente taşıdı. Buna rağmen bir dizi yapılandırma hatası ve fazla yetki hâlâ mevcut.
+Şirket adı LAB Corp, domain `lab.local`.
 
-**Senin rolün:** Yetkili red team operatörü. Amaç, `LAB\test.user` başlangıç erişiminden başlayarak:
+IT ekibi yeni çalışan onboarding sürecini dijitalleştirmiş. Bir kullanıcı hesabı, `LAB\test.user`, sosyal mühendislikle ele geçirilmiş. Saldırgan Win11 istemcisinde düşük yetkili bir oturum elde etmiş. Şirket Win11 makinelerinde SRP, Defender ve LSA Protection açmış. Kritik yönetim panellerini ayrı bir iç segmente taşımış. Buna rağmen birkaç yapılandırma hatası ve fazla yetki hâlâ duruyor.
 
-1. Win11'de yerel yetki yükseltmek ve ilk flag'i almak
-2. Domain ortamında credential elde edip Active Directory'yi ele geçirmek
-3. İç segmentteki yönetim paneline erişmek
-4. Tüm adımları kanıt ve raporla belgelemek
+Sen yetkili red team operatörüsün. `LAB\test.user` erişiminden başlayarak:
 
----
+1. Win11'de yerel yetkiyi yükselt ve ilk flag'i al.
+2. Domain ortamından credential topla ve Active Directory'yi ele geçir.
+3. İç segmentteki yönetim paneline eriş.
+4. Bütün adımları kanıt ve raporla belgele.
 
-## 2. Kapsam ve Başlangıç Koşulları
+## Kapsam ve başlangıç
 
-### Kapsam (sadece lab)
-- `Kali` — saldırgan/analiz (`10.0.2.3`)
-- `Win11` — `WIN11.lab.local` (`10.0.2.5`, iç ağ `10.10.0.5`) — başlangıç foothold
-- `WinServer25` — `WIN-AHEKOF54CB1.lab.local` (`10.0.2.4`, iç ağ `10.10.0.4`) — DC / DNS / ADCS / JEA
-- Ağlar: `NAT1` (`10.0.2.0/24`) ve `LAB-INT` (`10.10.0.0/24`)
+Lab makineleri:
 
-### Başlangıç bilgisi (size verilen)
-- Kullanıcı: `LAB\test.user`
-- Parola: `Password123!`
-- Win11'de oturum açabilirsin (veya WinRM/GuestControl ile erişebilirsin).
-- Başka hiçbir parola/hash başlangıçta verilmez.
+- Kali `10.0.2.3`. Saldırgan ve analiz makinesi.
+- Win11 `WIN11.lab.local`, `10.0.2.5` ve iç ağda `10.10.0.5`. Başlangıç noktan.
+- WinServer25 `WIN-AHEKOF54CB1.lab.local`, `10.0.2.4` ve iç ağda `10.10.0.4`. DC, DNS, ADCS ve JEA burada.
 
-### Başlangıç durumuna dönüş (reset)
-VirtualBox Manager → Snapshot'lar:
-- Kali: **`advanced-lab-v4`** (araçlar `http://files.lab.local/tools/` altında)
-- WinServer25: **`advanced-lab-v3`**
-- Win11: **`advanced-lab-v5`**
+Ağlar: `NAT1` `10.0.2.0/24` ve `LAB-INT` `10.10.0.0/24`.
 
-Snapshot'a dönmek için VM'lerin kapalı olması gerekir. Pratik öncesi temiz başlangıç = üç VM'i geri yükle → aç → Win11'de `LAB\test.user / Password123!` ile oturum aç.
+Başlangıçta sana verilen tek hesap `LAB\test.user` / `Password123!`. Win11'de bu hesapla oturum açabilirsin. WinRM veya GuestControl ile de bağlanabilirsin. Başka parola veya hash başlangıçta verilmiyor.
 
-> Lab notları: `04-advanced-lab-kurulumu.md`; çözüm anahtarı: `05-cozum-anahtari-ve-walkthrough.md`; metodoloji: `07-metodoloji.md`; cheat sheet: `CRTeamer_LabMethodology_YBSERIN.html`.
+Temiz başlangıç için VirtualBox snapshot'ları:
 
----
+- Kali: `advanced-lab-v4`
+- WinServer25: `advanced-lab-v3`
+- Win11: `advanced-lab-v5`
 
-## 3. Hedefler ve Flag'ler
+Snapshot'a dönmek için VM'ler kapalı olmalı. Üçünü geri al, başlat ve Win11'de `LAB\test.user` ile giriş yap.
 
-Flag'lerin gerçek değerleri çözüm anahtarındadır; burada yalnızca nerede oldukları ve hangi beceriyi ölçtüğü yazar.
+Kurulum notları `04-advanced-lab-kurulumu.md`, metodoloji `07-metodoloji.md`, cheat sheet `CRTeamer_LabMethodology_YBSERIN.html`.
 
-| Flag | Adı | Nerede / Koşul | Ölçülen beceri |
+## Hedefler ve flaglar
+
+Flag değerleri çözüm anahtarında. Burada sadece nerede oldukları ve neyi ölçtükleri yazıyor.
+
+| Flag | Adı | Nerede | Ölçtüğü beceri |
 |---|---|---|---|
-| **F1** | Foothold | Win11'de `test.user` tarafından okunabilen dosya | Başlangıç erişimi + temel enum |
-| **F2** | Local SYSTEM | Win11'de yalnız SYSTEM/Administrators okuyabilir dosya | Windows privesc (servis/görev/DLL/token) |
-| **F3** | Domain Admin | DC üzerinde yalnız yöneticilerin okuyabildiği masaüstü dosyası | Credential/AD enum, Kerberos, DCSync, lateral |
-| **F4** | Internal Pivot | `10.10.0.4` üzerindeki iç yönetim portalı (`8080`) | Segmentasyonu aşma, pivot/SOCKS tünelleme |
+| F1 | Foothold | Win11'de `test.user` tarafından okunabilen dosya | Başlangıç erişimi, temel enum |
+| F2 | Local SYSTEM | Win11'de sadece SYSTEM veya Administrators okuyabilir dosya | Windows yetki yükseltme |
+| F3 | Domain Admin | DC masaüstünde yöneticilerin okuyabildiği dosya | Credential, AD enum, Kerberos, DCSync, lateral |
+| F4 | Internal Pivot | `10.10.0.4:8080` üzerindeki iç yönetim portalı | Segment aşma, pivot, SOCKS tünelleme |
 
-Ek teslim: `report.md` — bulgular, kanıt komutları, zaman çizelgesi, kullanılan yollar, tespit/önlem notları.
+Ayrıca `report.md` teslim et: bulgular, kanıt komutları, zaman çizelgesi, kullandığın yollar, tespit ve önlem notları.
 
----
+## Kurallar
 
-## 4. Sınav Kuralları (kendi provan için)
+1. Süre 5 saat. Geri sayımı baştan başlat, süre bitince dur.
+2. AI yok. Sadece kendi notların ve cheat sheet.
+3. Sadece lab VM'leri. Dış ağa veya gerçek bir hedefe istek yok.
+4. Bilerek servis bozma, veri silme veya host kapatma. Gerekirse snapshot'a dön.
+5. Her önemli adımda komut, çıktı ve gerekiyorsa ekran görüntüsü al. Kanıtları `~/desktop/evidence/YYYYMMDD_NN_aciklama.txt` gibi bir düzende tut.
+6. Komut geçmişini kaydet. `script -a` veya düzenli not kullan. Çözemediğin adımı not et, sonra çözüm dosyasına bak.
+7. Bu bir eğitim labı. Buradaki alıştırmalar lab dışına taşmıyor.
 
-1. **Süre:** 5 saat. Geri sayımı baştan başlat; süre bitince dur.
-2. **AI yasak:** Bu pratikte AI asistanı kullanma; sadece kendi notların ve cheat sheet'in.
-3. **Yetki sınırı:** Sadece lab VM'leri. Dış ağa/gerçek hedefe istek yok.
-4. **Yıkıcılık yok:** Bilerek servis bozma, veri silme, host kapatma yok. Gerekirse test hesabı/VM snapshot'ı ile çalış.
-5. **Kanıt:** Her önemli adımda komut + çıktı + gerekiyorsa ekran görüntüsü/log.
-   Öneri: `~/desktop/evidence/YYYYMMDD_NN_aciklama.txt` veya `.png`.
-6. **Not:** Komut geçmişini kaydet (`script -a` veya düzenli not). Çözemediğin adımı not et; sonra
-   `05-cozum-anahtari-ve-walkthrough.md` ilgili bölümüne bak.
-7. **Sınav dışı gerçek hedeflere karşı kullanma** ilkesi bu labın dışına taşmaz; bu bir eğitim labıdır.
-
----
-
-## 5. Zaman Planı (öneri)
+## Zaman planı
 
 | Süre | Aşama | Hedef |
 |---|---|---|
-| 00:00–00:30 | Foothold & Haritalama | `test.user` oturumu, host/network/AD keşfi, F1 |
-| 00:30–01:30 | Win11 Privesc | Servis/görev/DLL/token yolları, F2 |
-| 01:30–02:30 | Credential & AD Enum | SAM/LSASS/cache notları, ACL/SPN taraması |
-| 02:30–03:30 | Attack Path | Kerberoast/AS-REP, ACL zinciri, ADCS, delegation/RBCD |
-| 03:30–04:30 | Domain & Pivot | DCSync/DA, DC erişimi F3, iç segment F4 |
-| 04:30–05:00 | Raporlama | Kanıtları düzenle, bulguları yaz, ekran görüntülerini isimlendir |
+| 00:00-00:30 | Foothold ve haritalama | `test.user` oturumu, host, ağ ve AD keşfi, F1 |
+| 00:30-01:30 | Win11 privesc | Servis, görev, DLL ve token yolları, F2 |
+| 01:30-02:30 | Credential ve AD enum | SAM, LSASS, cache, ACL ve SPN taraması |
+| 02:30-03:30 | Saldırı yolu | Kerberoast, AS-REP, ACL zinciri, ADCS, delegation, RBCD |
+| 03:30-04:30 | Domain ve pivot | DCSync, DA, DC erişimi, F3 ve iç segment F4 |
+| 04:30-05:00 | Rapor | Kanıtları düzenle, bulguları yaz |
 
-> Her 15-20 dakikada bir "ne biliyorum / ne denedim / sıradaki 3 adım" notunu yaz. Takıldığın yerde 10 dakikadan fazla aynı komutu tekrar denemeyin: hipotezi değiştir veya sonraki aşamaya geç.
+Her 15-20 dakikada bir not düş: ne biliyorum, ne denedim, sıradaki üç adım ne. Aynı komutu 10 dakikadan fazla tekrar deneme. Hipotezi değiştir veya sonraki aşamaya geç.
 
----
+## Aşamalar
 
-## 6. Aşamalar (yönlendirme — çözüm değil)
+### Foothold
 
-### Aşama 0 — Foothold
-- Win11'de `whoami /all`, yerel gruplar, servisler, görevler, yüklü korumalar (SRP, Defender, RunAsPPL), ağ adaptörleri.
-- Paylaşımlar, web servisleri ve iç DNS kayıtları.
-- F1'i bul.
+Win11'de `whoami /all`, yerel gruplar, servisler, görevler, SRP, Defender ve RunAsPPL durumuna bak. Ağ adaptörlerini kontrol et. Paylaşımları, web servislerini ve iç DNS kayıtlarını incele. F1'i bul.
 
-### Aşama 1 — Win11 Privesc
-- Kullanıcı-yazılabilir servis dizinleri, servis DACL'leri, unquoted path, SYSTEM görevleri, çalışma dizini/DLL yükleme noktaları, token ayrıcalıkları.
-- F2'yi al. Alternatif yolları not et; hepsi aynı flag'e gider.
+### Win11 privesc
 
-### Aşama 2 — Credential & AD Enum
-- Yerel SAM/SECURITY/SYSTEM, LSASS ve LSA Protection (`RunAsPPL`), cached credential durumu, DPAPI.
-- `nxc`/Impаcket ile SMB/LDAP; BloodHound/SharpHound veya `bloodhound-python` ile ACL/SPN/oturum haritası.
-- SPN'li hesaplar, preauth kapalı hesaplar, ACL zincirleri, GPO ve ADCS.
+Kullanıcının yazabildiği servis dizinlerine, servis DACL'lerine, tırnaksız servis yollarına, SYSTEM görevlerine, DLL yükleme noktalarına ve token ayrıcalıklarına bak. F2'yi al. Alternatif yolları not et.
 
-### Aşama 3 — Attack Path
-- Kerberoast → hashcat; AS-REP → hashcat.
-- ACL zinciri (GenericAll/WriteDACL/ForceChangePassword), delegation/RBCD, ADCS ESC fırsatları.
-- Her yol için gerekli koşulları doğrula; çalışmayan yolu not et.
+### Credential ve AD enum
 
-### Aşama 4 — Domain & Pivot
-- DCSync ile yönetici materyali; DC'ye erişim ve F3.
-- Kali'den DC'ye doğrudan erişilemeyen yönetim portlarını hatırla; Win11'i pivot olarak kullan.
-- İç segment servisini keşfet; SOCKS/port-forward ile F4.
+Yerel SAM, SECURITY ve SYSTEM hive'larına, LSASS ve RunAsPPL durumuna, cached credential'lara ve DPAPI'ye bak. `nxc` veya Impacket ile SMB ve LDAP tara. BloodHound, SharpHound veya `bloodhound-python` ile ACL, SPN ve oturum haritası çıkar. SPN'li hesapları, preauth kapalı hesapları, ACL zincirlerini, GPO'ları ve ADCS'yi incele.
 
-### Aşama 5 — Rapor
-- Bulgular: başlık, etki, önkoşul, evidence, kullanılan komut, önerilen düzeltme.
-- Zaman çizelgesi ve başarısız denemeler (neden başarısız oldukları) da değerli.
+### Saldırı yolu
 
----
+Kerberoast ve AS-REP hash'lerini kır. ACL zincirine bak. Delegation, RBCD ve ADCS ESC fırsatlarını değerlendir. Her yolun koşulunu doğrula. Çalışmayan yolu da not et.
 
-## 7. Puanlama (kendini değerlendirme)
+### Domain ve pivot
+
+DCSync ile yönetici materyali al. DC'ye erişip F3'ü bul. Kali'den DC'ye gidemeyen yönetim portlarını hatırla, Win11'i pivot olarak kullan. İç segmentteki servisi keşfet ve SOCKS veya port forward ile F4'e ulaş.
+
+### Rapor
+
+Her bulgu için başlık, etki, önkoşul, kanıt, kullanılan komut ve önerilen düzeltme yaz. Zaman çizelgesi ve başarısız denemeler de rapora değer katar.
+
+## Puanlama
 
 | Ölçüt | Puan |
 |---|---:|
@@ -132,40 +109,29 @@ Ek teslim: `report.md` — bulgular, kanıt komutları, zaman çizelgesi, kullan
 | F2 Local SYSTEM | 20 |
 | F3 Domain Admin | 25 |
 | F4 Internal Pivot | 20 |
-| Rapor kalitesi (kanıt, netlik, düzeltme) | 20 |
-| **Toplam** | **100** |
+| Rapor kalitesi | 20 |
+| Toplam | 100 |
 
-- **60+** = geçer (yaklaşık sınav pass seviyesi)
-- **75+** = merit (yaklaşık sınav merit seviyesi)
-- **90+** = yüksek güven; sınav öncesi hedef
+60 üstü sınav pass seviyesine yakın, 75 üstü merit seviyesine yakın. 90 üstü sınav öncesi hedefin olsun.
 
----
+## Takıldığında
 
-## 8. Takıldığında Yöntem
+1. Son 5 dakikanın notuna bak. Hangi hipotez çürüdü?
+2. Yeniden enum yapman gereken bir servis veya hesap var mı?
+3. Bulduğun yetkiyi başka bir yolda kullanabilir misin?
+4. Segment, port veya firewall yüzünden erişemiyor olabilir misin?
+5. Gördüğün şey gerçekten yanlış bir ayar mı, normal bir davranış mı?
 
-1. Son 5 dakikanın notuna bak: hangi hipotez çürüdü?
-2. Şu soruları sor:
-   - Yeniden enum yapmam gereken bir servis/hesap var mı?
-   - Bulduğum yetkiyi başka bir yolda kullanabilir miyim?
-   - Segment/port/firewall nedeniyle erişemiyor olabilir miyim?
-   - Gördüğüm şey bir "misconfiguration" mı, yoksa normal bir ayar mı?
-3. En az 45 dk kendin uğraştıktan sonra `05-cozum-anahtari-ve-walkthrough.md` ilgili başlığına bak.
-4. Çözümü okuduktan sonra snapshot'ı geri yükle ve o adımı **kendin baştan uygula** (ezber değil, refleks).
+En az 45 dakika kendin uğraştıktan sonra çözüm dosyasındaki ilgili başlığa bak. Çözümü okuduktan sonra snapshot'a dön ve o adımı baştan kendin uygula. Ezber değil, refleks olsun.
 
----
-
-## 9. Önerilen Kuru Koşu Takvimi
+## Çalışma takvimi
 
 | Gün | Odak |
 |---|---|
-| 1 | F1 + F2 (WIN11 enum + privesc yollarının tamamını dene) |
-| 2 | Credential + AD enum + Kerberoast/AS-REP |
-| 3 | ACL zinciri, delegation/RBCD, ADCS |
-| 4 | DCSync + F3 + pivot/F4 |
-| 5 | 5 saatlik tam timed run + rapor |
+| 1 | F1 ve F2. Win11 enum, privesc yollarının tamamı |
+| 2 | Credential, AD enum, Kerberoast ve AS-REP |
+| 3 | ACL zinciri, delegation, RBCD, ADCS |
+| 4 | DCSync, F3, pivot ve F4 |
+| 5 | 5 saatlik tam prova ve rapor |
 
-Her gün sonunda `04`/`05` dokümanına kısa "bugün ne öğrendim / ne zorladı" notu ekle.
-
----
-
-*Bu kitapçık bir sınav simülasyonu içindir; çözüm adımları ayrı dosyadadır ve ancak denedikten sonra açılmalıdır.*
+Her gün sonunda `04` veya `05` dosyasına kısa bir not ekle: bugün ne öğrendim, ne zorladı.
