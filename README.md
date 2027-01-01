@@ -28,6 +28,7 @@ A multi-stage, exam-grade Active Directory / Windows red team lab built on Virtu
 | [`07-metodoloji.md`](07-metodoloji.md) | Çalışma metodolojisi ve zaman yönetimi |
 | [`CRTeamer_LabMethodology_YBSERIN.html`](CRTeamer_LabMethodology_YBSERIN.html) | Offline HTML cheat sheet (YBSERIN formatında) |
 | [`advanced-setup/`](advanced-setup/) | Kurulum script'leri (WinServer, Win11, Kali, payload kaynakları) |
+| [`build/`](build/) | Tek komutluk VirtualBox build katmanı (Windows ISO unattended + Kali imaj klonu + provisioning) |
 
 ## 3. Hızlı Başlangıç
 
@@ -61,6 +62,6 @@ Sınavda AI kullanılmıyor. Bu yüzden:
 
 - Bu repo **public portfolio** amaçlıdır: senaryo, metodoloji, kurulum script'leri, çözüm walkthrough'u ve offline cheat sheet'i içerir.
 - **VM diskleri ve snapshot'lar repoda yoktur:** Kali ~31 GB, WinServer25 ~27+ GB, Win11 ~34 GB boyutlarındadır; GitHub dosya/repolimitleri ve pratiklik nedeniyle uygun değildir. Tam çalışan labı indirmek isteyenler için VM'lerin OVA/VDI yedeği harici bir bulut/drive'da paylaşılmalıdır (GitHub Releases tek dosya 2 GB sınırına takılır).
-- `advanced-setup/` script'leri, Windows Server 2025 Eval + Windows 11 Pro + Kali kurulu VM'ler üzerine uygulanan **post-install yapılandırma** adımlarıdır; sıfırdan tam otomatik kurulum için Packer/autounattend gibi ek bir build katmanı gerekir.
+- `advanced-setup/` script'leri, Windows Server 2025 Eval + Windows 11 Pro + Kali kurulu VM'ler üzerine uygulanan **post-install yapılandırma** adımlarıdır. Sıfırdan kurulum için `build/` klasöründeki tek komutluk VirtualBox build katmanı kullanılabilir: Windows Server 2025 Eval ve Windows 11 Pro ISO'ları `VBoxManage unattended install` ile kurulur, Kali için resmi Kali VirtualBox imajının VDI dosyası klonlanır (`-KaliVdi`; `-KaliIso` deneysel). Ayrıntı, komutlar ve test durumu için [`build/README.md`](build/README.md). Build katmanı beta durumundadır (PowerShell sözdizimi, DryRun ve ISO detect doğrulandı; tam sıfırdan build bu repoda uçtan uca çalıştırılmadı).
 - **Spoiler:** `05-cozum-anahtari-ve-walkthrough.md` tüm çözümleri ve flag değerlerini içerir. Labı kendin çözmek istiyorsan önce sadece `06-senaryo-kitapcigi.md`, `07-metodoloji.md` ve `CRTeamer_LabMethodology_YBSERIN.html` dosyalarını kullan; çözüme ancak takıldığında bak.
 - Tüm kimlik bilgileri yalnızca bu izole eğitim lab'ı içindir; gerçek sistemlerde kullanılmaz.

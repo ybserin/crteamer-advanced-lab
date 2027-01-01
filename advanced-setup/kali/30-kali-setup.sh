@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # CRTeamer advanced lab - Kali setup
 set -u
+LAB_USER="${LAB_USER:-ybserin}"
 export DEBIAN_FRONTEND=noninteractive
 
 echo "[*] hosts entries"
@@ -31,7 +32,7 @@ helpdesk
 svc_web
 svc_krb
 EOF
-sudo chown -R ybserin:ybserin /opt/crteamer
+sudo chown -R "$LAB_USER:$LAB_USER" /opt/crteamer
 
 echo "[*] web content"
 cat <<'EOF' | sudo tee /opt/crteamer/www/portal/index.html >/dev/null
@@ -118,10 +119,14 @@ for pair in \
   "Certify.exe|https://github.com/Flangvik/SharpCollection/raw/master/NetFramework_4.7_Any/Certify.exe" \
   "SharpHound.exe|https://github.com/Flangvik/SharpCollection/raw/master/NetFramework_4.7_Any/SharpHound.exe" \
   "SharpUp.exe|https://github.com/Flangvik/SharpCollection/raw/master/NetFramework_4.7_Any/SharpUp.exe" \
+  "PrintSpoofer64.exe|https://github.com/itm4n/PrintSpoofer/releases/download/v1.0/PrintSpoofer64.exe" \
   "PowerView.ps1|https://raw.githubusercontent.com/PowerShellMafia/PowerSploit/master/Recon/PowerView.ps1"; do
   name="${pair%%|*}"; url="${pair#*|}"
   [ -s "$name" ] || curl -fsSL -m 25 -o "$name" "$url" 2>/dev/null || rm -f "$name"
 done
+if [ ! -s chisel.exe ]; then
+  curl -fsSL -m 30 -o /tmp/chisel.gz https://github.com/jpillora/chisel/releases/download/v1.10.1/chisel_1.10.1_windows_amd64.gz 2>/dev/null && gunzip -c /tmp/chisel.gz > chisel.exe 2>/dev/null || rm -f chisel.exe
+fi
 if [ ! -s mimikatz.exe ]; then
   curl -fsSL -m 25 -o /tmp/mimikatz.zip https://github.com/gentilkiwi/mimikatz/releases/latest/download/mimikatz_trunk.zip 2>/dev/null && unzip -o -q /tmp/mimikatz.zip -d /tmp/mimikatz && cp /tmp/mimikatz/x64/mimikatz.exe . 2>/dev/null || true
 fi

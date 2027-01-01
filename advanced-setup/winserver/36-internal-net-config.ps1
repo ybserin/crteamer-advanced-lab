@@ -1,9 +1,20 @@
 $ErrorActionPreference='Continue'
-# Static IP on internal NIC
-$if = 'Ethernet 2'
-Remove-NetIPAddress -InterfaceAlias $if -AddressFamily IPv4 -Confirm:$false -ErrorAction SilentlyContinue
-New-NetIPAddress -InterfaceAlias $if -IPAddress '10.10.0.4' -PrefixLength 24 -ErrorAction SilentlyContinue | Out-Null
-Set-NetConnectionProfile -InterfaceAlias $if -NetworkCategory Private -ErrorAction SilentlyContinue
+# Static IP on internal NIC (10.10.0.4). Find it by IP or by the non-default-route NIC.
+$ifIp = Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue | Where-Object { $_.IPAddress -eq '10.10.0.4' } | Select-Object -First 1
+if (-not $ifIp) {
+    $up = @(Get-NetAdapter | Where-Object { $_.Status -eq 'Up' } | Sort-Object ifIndex)
+    $defaultIf = (Get-NetRoute -DestinationPrefix '0.0.0.0/0' -ErrorAction SilentlyContinue | Sort-Object RouteMetric | Select-Object -First 1).ifIndex
+    $cand = $up | Where-Object { $_.ifIndex -ne $defaultIf } | Select-Object -First 1
+    if (-not $cand) { $cand = $up | Select-Object -Last 1 }
+    if ($cand) {
+        Set-NetIPInterface -InterfaceIndex $cand.ifIndex -Dhcp Disabled -ErrorAction SilentlyContinue | Out-Null
+        Remove-NetIPAddress -InterfaceIndex $cand.ifIndex -AddressFamily IPv4 -Confirm:$false -ErrorAction SilentlyContinue
+        New-NetIPAddress -InterfaceIndex $cand.ifIndex -IPAddress '10.10.0.4' -PrefixLength 24 -ErrorAction SilentlyContinue | Out-Null
+        $ifIp = Get-NetIPAddress -InterfaceIndex $cand.ifIndex -AddressFamily IPv4 -ErrorAction SilentlyContinue | Where-Object { $_.IPAddress -eq '10.10.0.4' } | Select-Object -First 1
+    }
+}
+$if = if ($ifIp) { $ifIp.InterfaceAlias } else { 'Ethernet 2' }
+if ($ifIp) { Set-NetConnectionProfile -InterfaceAlias $if -NetworkCategory Private -ErrorAction SilentlyContinue } else { Write-Output '[!] Internal NIC (10.10.0.4) not found' }
 
 # Internal IIS site bound ONLY to 10.10.0.4:8080
 $webRoot = 'C:\inetpub\internal'
